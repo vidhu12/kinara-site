@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Kinara</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/kinara.css">
+</head>
+<body data-page="shop">
+<main>
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <span class="eyebrow">Shop</span>
+      <h1>Kits and single pairs</h1>
+      <p class="muted" style="max-width:44em" id="intro"></p>
+      <div class="chips mt-s" id="filter" role="group" aria-label="Filter"></div>
+    </div>
+  </section>
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="grid g3" id="grid"></div>
+    </div>
+  </section>
+  <section class="bg-paper">
+    <div class="wrap">
+      <h2>Compare the three pairs</h2>
+      <div class="table-scroll mt"><table class="plain"><thead><tr><th>Pair</th><th>Designed to hold</th><th>Wear time</th><th>Styles</th><th>Founding price</th></tr></thead><tbody id="cmp"></tbody></table></div>
+      <p class="small muted mt-s">Design targets pending accredited lab tests to IS 17514:2025. Not sure which? <a href="fit.html">Take the fit finder</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const K = window.KINARA, $ = (s) => document.getElementById(s);
+  $("intro").textContent = `Founding prices are 15% off until ${K.foundingEnds}. Orders ship from ${K.shipsFrom} to Bengaluru and Pune and are covered by the 60-day trial.`;
+  const filters = [["all", "All"], ["kits", "Kits"], ["light", "Light days"], ["heavy", "Heavy days"], ["night", "Overnight"]];
+  let cur = new URLSearchParams(location.search).get("f") || "all";
+  function draw() {
+    $("filter").innerHTML = filters.map(([id, t]) => `<button type="button" data-f="${id}" aria-pressed="${id === cur}">${t}</button>`).join("");
+    $("filter").querySelectorAll("button").forEach((b) => b.onclick = () => { cur = b.dataset.f; draw(); });
+    const kits = ["all", "kits"].includes(cur) ? K.kits.map(K.kitCard) : [];
+    const pairs = cur === "kits" ? [] : K.products.filter((p) => cur === "all" || p.need === cur).map(K.productCard);
+    $("grid").innerHTML = [...kits, ...pairs].join("");
+  }
+  draw();
+  $("cmp").innerHTML = K.products.map((p) => `<tr><td><a href="product.html?id=${p.id}"><b>${p.name}</b></a><br><span class="small muted">${p.short}</span></td><td>${K.meter(p.level)}<br>up to ${p.ml} ml</td><td>${p.wear}</td><td>${p.styles.join(", ")}</td><td><b>${K.rs(K.founding(p.price))}</b> <s class="muted">${K.rs(p.price)}</s></td></tr>`).join("");
+</script>
+</body>
+</html>

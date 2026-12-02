@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your fit | Kinara</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/kinara.css">
+</head>
+<body data-page="fit">
+<main>
+  <section style="padding-bottom:24px">
+    <div class="wrap">
+      <span class="eyebrow">Fit finder · absorbency and size</span>
+      <h1>How many pairs you need, and which ones</h1>
+      <p class="muted" style="max-width:44em">Five questions about your period and how you wash, plus your measurements. You get a plan for one full cycle, your size, and an honest cost comparison with the pads you use now. Nothing you enter leaves this page.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap split" style="align-items:start">
+      <form class="card" id="fitForm" novalidate>
+        <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>1. On your heaviest day, how often do you change a pad?</b></legend>
+          <div class="choice mt-s">
+            <input type="radio" name="flow" id="f1" value="light"><label for="f1">6 hours or more</label>
+            <input type="radio" name="flow" id="f2" value="medium" checked><label for="f2">Every 4 to 6 hours</label>
+            <input type="radio" name="flow" id="f3" value="heavy"><label for="f3">Every 2 to 3 hours</label>
+            <input type="radio" name="flow" id="f4" value="vheavy"><label for="f4">Every 1 to 2 hours</label>
+          </div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>2. How many days does your period last?</b></legend>
+          <div class="choice mt-s"><input type="radio" name="len" id="l1" value="4"><label for="l1">3 to 4</label><input type="radio" name="len" id="l2" value="5" checked><label for="l2">5 to 6</label><input type="radio" name="len" id="l3" value="7"><label for="l3">7 or more</label></div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>3. How many of those are heavy days?</b></legend>
+          <div class="choice mt-s"><input type="radio" name="hd" id="h1" value="1"><label for="h1">1</label><input type="radio" name="hd" id="h2" value="2" checked><label for="h2">2</label><input type="radio" name="hd" id="h3" value="3"><label for="h3">3 or more</label></div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>4. How often can you wash?</b></legend>
+          <div class="choice mt-s"><input type="radio" name="wash" id="w1" value="1" checked><label for="w1">Every day</label><input type="radio" name="wash" id="w2" value="2"><label for="w2">Every 2 days</label></div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>5. Will you wear it on its own?</b></legend>
+          <div class="choice mt-s"><input type="radio" name="use" id="u1" value="alone" checked><label for="u1">On its own</label><input type="radio" name="use" id="u2" value="backup"><label for="u2">As backup with a cup or pad</label></div></fieldset>
+        <div id="size"><b>Your measurements (cm), for size</b>
+          <div class="row2 mt-s"><div><label for="waist" class="small muted">Waist, narrowest point</label><input id="waist" type="number" inputmode="numeric" min="40" max="170" placeholder="e.g. 76"></div><div><label for="hip" class="small muted">Hips, widest point</label><input id="hip" type="number" inputmode="numeric" min="60" max="190" placeholder="e.g. 100"></div></div>
+          <p class="small muted mt-s">Between two sizes? Take the larger one for Night.</p></div>
+      </form>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="bg-paper">
+    <div class="wrap">
+      <h2>Absorbency guide</h2>
+      <div class="table-scroll mt"><table class="plain">
+        <thead><tr><th>Pair</th><th>Designed to hold</th><th>Use it for</th><th>Wear time</th></tr></thead>
+        <tbody id="absRows"></tbody></table></div>
+      <p class="small muted mt-s">Design targets, pending accredited lab tests to IS 17514:2025. An NHS hospital leaflet puts a typical period at about 30 to 40 ml in total and a heavy one at 80 ml or more (<a href="faq.html#sources">sources</a>). So one pair is planned for part of a day, and a full period takes several.</p>
+      <div class="note warn mt">If you change a pad every 1 to 2 hours, or pass large clots, that is worth talking to a doctor about; the NHS lists these as signs of heavy periods. Many people with very heavy flow wear Night together with a cup or pad.</div>
+    </div>
+  </section>
+  <section id="sizechart">
+    <div class="wrap"><h2>Size chart</h2>
+      <div class="table-scroll mt"><table class="plain"><thead><tr><th>Size</th><th>Waist (cm)</th><th>Hips (cm)</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+      <p class="small muted mt-s">Wrong size? Free exchange within 30 days if it's unworn with the hygiene liner on. Worn and the wrong size? The 60-day trial covers it.</p></div>
+  </section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/sizing.js"></script>
+<script>
+  const K = window.KINARA, $ = (s) => document.getElementById(s);
+  $("sizeRows").innerHTML = K.sizes.map((s) => `<tr><td><b>${s.s}</b></td><td>${s.waist}</td><td>${s.hip}</td></tr>`).join("");
+  $("absRows").innerHTML = K.products.map((p) => `<tr><td><a href="product.html?id=${p.id}"><b>${p.name}</b></a></td><td>${K.meter(p.level)} up to ${p.ml} ml</td><td>${p.short}</td><td>${p.wear}</td></tr>`).join("");
+  const f = $("fitForm"); const val = (n) => f.querySelector(`input[name=${n}]:checked`).value;
+  function render() {
+    const a = { flow: val("flow"), len: +val("len"), hd: +val("hd"), wash: +val("wash"), use: val("use") };
+    const r = K.planFor(a);
+    const sz = K.sizeFor(+$("waist").value || 0, +$("hip").value || 0);
+    const singles = r.night * K.byId("night").price + r.heavy * K.byId("heavy").price + r.day * K.byId("day").price;
+    let kit = K.kits.find((k) => k.items.night >= r.night && k.items.heavy >= r.heavy && k.items.day >= r.day && K.kitPairs(k) <= r.pairs + 1);
+    const starterAlt = !kit && r.pairs <= 3 && K.founding(K.kitById("starter").price) <= K.founding(singles);
+    if (starterAlt) kit = K.kitById("starter");
+    const planPrice = kit ? K.founding(kit.price) : r.night * K.founding(K.byId("night").price) + r.heavy * K.founding(K.byId("heavy").price) + r.day * K.founding(K.byId("day").price);
+    const perCycle = planPrice / 26;
+    const heavyFlow = ["heavy", "vheavy"].includes(a.flow);
+    const pads = heavyFlow ? K.pads.heavyMid : K.pads.average;
+    const padCycle = pads.n * pads.each;
+    const lines = [["night", r.night], ["heavy", r.heavy], ["day", r.day]].filter(([, n]) => n > 0);
+    const sizeOk = sz && sz.status === "ok";
+    const starter = K.kitById("starter");
+    let cost;
+    if (a.use === "backup") cost = `<p class="small muted">As backup you'll still use your cup or pads, so we don't show a saving. Kinara here is about not worrying about leaks.</p>`;
+    else if (perCycle < padCycle * 0.9) cost = `<p class="small muted">About <b>${K.rs(perCycle)}</b> a cycle if the pairs last two years (a design target), against about ${K.rs(padCycle)} for ${pads.n} pads at ${K.rs(pads.each)}.</p>`;
+    else cost = `<p class="small muted">About <b>${K.rs(perCycle)}</b> a cycle over two years, ${perCycle > padCycle * 1.15 ? "more than" : "about the same as"} ${pads.n} pads at ${K.rs(pads.each)} (${K.rs(padCycle)}). For your flow, switching is about comfort and having nothing to throw away; it won't save money.</p>`;
+    $("result").innerHTML = `<div class="card" style="position:sticky;top:90px">
+      <span class="eyebrow">Your plan for one cycle</span>
+      <h2 style="font-size:2rem;margin-bottom:.3em">${r.pairs} pairs${r.withPad ? " + a pad on the heaviest day" : ""}</h2>
+      <ul style="padding-left:20px;margin:0 0 10px">${lines.map(([id, n]) => `<li><b>${n} × ${K.byId(id).name}</b>: ${K.byId(id).short.toLowerCase()}</li>`).join("")}</ul>
+      <p class="small muted">Washing ${r.rot === 2 ? "every day" : "every 2 days"}, a pair needs about a day to wash and dry, so you need ${r.rot} days' worth of pairs.${a.use === "alone" && r.heavyDays && r.night ? " Night pairs from heavy nights are dry again for the lighter nights." : ""}${a.use === "alone" && a.flow === "heavy" ? " With changes every 2 to 3 hours we plan 3 Heavy pairs a day." : ""}${starterAlt ? " The Starter kit swaps one Day pair for a Heavy pair and costs less than these pairs singly." : ""}</p>
+      ${a.flow === "vheavy" ? `<div class="note warn small" style="margin-bottom:12px">Changing every 1 to 2 hours is very heavy flow. Wear Night with your usual pad or cup at first, and consider seeing a gynaecologist; the NHS lists this as a sign of heavy periods.</div>` : ""}
+      <p style="margin:0"><b>Size:</b> ${!sz ? "add your waist and hips" : sizeOk ? `${sz.size}${sz.between ? " (larger of two, for Night)" : ""}` : sz.status === "above" ? `above our 4XL. <a href="faq.html#waitlist">Join the waitlist</a> for extended sizes.` : `below our XS. A teen range with smaller sizes is planned for later in 2027.`}</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      ${kit ? `<p style="margin:0">The <b>${kit.name}</b> covers this: <b>${K.rs(K.founding(kit.price))}</b> <s class="muted">${K.rs(kit.price)}</s></p>` : `<p style="margin:0">These pairs: <b>${K.rs(planPrice)}</b> at the founding price.</p>`}
+      ${cost}
+      ${!sizeOk ? `<button class="btn block" disabled>${sz ? "Size not available yet" : "Add measurements to choose a size"}</button>`
+        : `<div class="grid" style="gap:8px">${kit ? `<button class="btn block" id="addKit">Add the ${kit.name} · size ${sz.size}</button>` : `<button class="btn block" id="addPlan">Add these ${r.pairs} pairs · size ${sz.size}</button>`}
+           ${kit && kit.id === "starter" ? "" : `<button class="btn ghost block" id="addStarter">Try first: Starter kit, 3 pairs, ${K.rs(K.founding(starter.price))}</button>`}</div>
+           <p class="tiny muted mt-s">Kits come in high-waist (Heavy, Night) and hipster (Day). The trial covers up to 3 pairs.</p>`}
+    </div>`;
+    if (!sizeOk) return;
+    const S = sz.size; K.store.set("kinara_size", S);
+    if ($("addKit")) $("addKit").onclick = () => { K.addKit(kit, { size: S, colour: "mix" }); K.openBag(); };
+    if ($("addStarter")) $("addStarter").onclick = () => { K.addKit(starter, { size: S, colour: "mix" }); K.openBag(); };
+    if ($("addPlan")) $("addPlan").onclick = () => { lines.forEach(([id, n]) => { const p = K.byId(id); K.addProduct(p, { style: p.id === "day" ? "Hipster" : "High-waist brief", size: S, colour: "ink", qty: n }); }); K.openBag(); };
+  }
+  // Re-render only when the answers change, so a click on a result button is never swallowed by a re-render on blur.
+  let lastKey = "";
+  const maybe = () => { const key = [...new FormData(f).values(), $("waist").value, $("hip").value].join("|"); if (key !== lastKey) { lastKey = key; render(); } };
+  f.addEventListener("input", maybe); f.addEventListener("change", maybe); maybe();
+</script>
+</body>
+</html>

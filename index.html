@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinara | Period underwear for heavy nights</title>
+<meta name="description" content="Kinara period underwear: Day, Heavy and Night pairs, XS to 4XL, with a 60-day trial. Pre-orders open; deliveries from 1 February 2027.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:var(--ink-2);color:var(--sand)}
+.ink{color:#e6e0d6}.mari{color:var(--mari)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50}
+nav.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:linear-gradient(180deg,rgba(22,24,39,.85),rgba(22,24,39,0));transition:background .4s}
+nav.top.solid{background:rgba(22,24,39,.94);backdrop-filter:blur(10px)}
+nav.top img{height:28px}
+nav.top .links{display:flex;gap:22px;align-items:center}
+nav.top .links a{text-decoration:none;font-weight:600;font-size:.95rem}
+.bag{position:relative;border:1.5px solid rgba(245,239,230,.4);border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none}
+.ann{position:relative;background:var(--mari);color:var(--ink);text-align:center;font-weight:700;font-size:.9rem;padding:7px 12px}
+.btn.teal{background:var(--teal);color:#fff}.btn.ghost{background:transparent;color:var(--sand);border:1.5px solid rgba(245,239,230,.45)}
+.btn.sand{background:var(--sand);color:var(--ink)}
+section{position:relative}
+.sec{padding:110px 0}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mari);margin:0 0 12px}
+h2.d{font-size:clamp(2.6rem,5.6vw,5.4rem);margin:0 0 18px}
+/* hero */
+.hero{height:100svh;min-height:680px;overflow:hidden}
+.hero canvas,.hero .rainvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .rainvid{mix-blend-mode:screen;opacity:.35;filter:grayscale(1) contrast(1.2)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,24,39,.88) 0%,rgba(22,24,39,.55) 42%,rgba(22,24,39,.05) 70%),linear-gradient(180deg,rgba(22,24,39,0) 60%,rgba(22,24,39,.9) 100%)}
+.hero .inner{position:relative;height:100%;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:150px 28px 40px;max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7.6rem);margin:0 0 18px;color:var(--sand)}
+.hero .lede{max-width:540px;font-size:1.18rem;color:#e6e0d6;margin:0 0 20px}
+.rate{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:18px}
+.st{color:var(--mari);letter-spacing:2px;font-size:1.05rem}
+.priceline{display:flex;align-items:baseline;gap:12px;margin:0 0 20px;flex-wrap:wrap}
+.priceline b{font-family:var(--d);font-size:2.4rem;font-weight:400}
+.priceline s{opacity:.6}.priceline em{font-style:normal;background:rgba(227,163,58,.18);color:var(--mari);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;font-size:.92rem;color:#e6e0d6}
+.trust span::before{content:"✓ ";color:var(--teal-b);font-weight:800}
+.hcard{justify-self:end;width:min(380px,100%);background:rgba(255,253,249,.96);color:var(--ink);border-radius:26px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(2deg)}
+.hcard .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/4.3}
+.hcard .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .6s}
+.hcard .row{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 4px;gap:8px}
+.hcard .sw{display:flex;gap:6px}.hcard .sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9c2b6;cursor:pointer;padding:0}
+.hcard .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.hcard .tabs{display:flex;gap:6px;padding:6px 8px 4px}
+.hcard .tabs button{flex:1;border:1.5px solid #d8d0c3;background:#fff;border-radius:999px;padding:7px 4px;font:700 .85rem var(--t);cursor:pointer;color:var(--ink)}
+.hcard .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* bands */
+.band{height:clamp(190px,24vw,340px);overflow:hidden;background:var(--sand)}
+.band svg{position:absolute;inset:0;width:100%;height:100%}
+/* range */
+.range{background:var(--sand);color:var(--ink)}
+.range h2{color:var(--ink)}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pc{background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .35s,box-shadow .35s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(31,34,53,.18)}
+.pc .ph{position:relative;aspect-ratio:1/1.05;overflow:hidden}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.pc .ph img.alt{opacity:0}.pc:hover .ph img.alt{opacity:1}.pc:hover .ph img{transform:scale(1.04)}
+.pc .tag{position:absolute;left:10px;top:10px;z-index:2;background:var(--mari);color:var(--ink);font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:999px}
+.pc .tag.t{background:var(--teal);color:#fff}
+.pc .b{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{font-family:var(--d);font-weight:400;font-size:1.45rem;margin:0;letter-spacing:-.02em}
+.pc .s{font-size:.9rem;color:#5b574f}
+.pc .r{font-size:.85rem;display:flex;gap:6px;align-items:center}
+.meter{display:flex;gap:3px;align-items:center;font-size:.8rem;color:#5b574f}.meter i{width:16px;height:6px;border-radius:3px;background:#e3ddd2}.meter i.on{background:var(--teal)}
+.pc .p{margin-top:auto;display:flex;gap:8px;align-items:baseline;padding-top:6px}.pc .p b{font-size:1.2rem}.pc .p s{color:#8d877b;font-size:.9rem}
+.pc .add{margin-top:10px;background:var(--ink);color:#fff;border-radius:999px;text-align:center;padding:10px;font-weight:700;font-size:.92rem}
+.compare{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.compare div{background:rgba(31,34,53,.05);border-radius:16px;padding:16px 18px;font-size:.95rem}
+.compare b{font-family:var(--d);font-weight:400;font-size:2rem;display:block;color:var(--teal)}
+/* layers */
+.layers{height:330vh}
+.layers .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:120px 28px 30px;gap:30px;overflow:hidden;max-width:1440px;margin:0 auto}
+.stack{position:relative;height:72vh;perspective:1400px}
+.stack .pant{position:absolute;left:5%;right:42%;top:12%;bottom:12%;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.stack .pant img{width:100%;height:100%;object-fit:cover}
+.ly{position:absolute;left:8%;right:45%;top:44%;height:120px;border-radius:70px/44px;box-shadow:0 30px 60px rgba(0,0,0,.35);opacity:0}
+.ly1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 3h6M3 0v6' stroke='%23e6dccd' stroke-width='.6'/%3E%3C/svg%3E"),#f7f2ea}
+.ly2{background:radial-gradient(circle,#cfdcd6 1.2px,transparent 1.6px) 0 0/9px 9px,#e9efe9}
+.ly3{background:repeating-linear-gradient(45deg,#cdb895 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,#cdb895 0 2px,transparent 2px 18px),#d9c7a9}
+.ly4{background:linear-gradient(135deg,#2b2f4a,#141626)}
+.lab{position:absolute;right:0;width:38%;padding:12px 14px;border-radius:12px;background:rgba(255,253,249,.08);border:1px solid rgba(245,239,230,.18);font-size:.95rem;opacity:0}
+.lab b{display:block;font-family:var(--d);font-size:1.2rem;font-weight:400;color:var(--sand)}
+.drop{position:absolute;left:27%;top:4%;width:24px;height:24px;margin-left:-12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal-b);box-shadow:0 0 30px rgba(42,157,145,.7);opacity:0}
+/* gauge */
+.gauge{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.flows{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.flows button{background:transparent;color:var(--sand);border:1.5px solid rgba(245,239,230,.35);border-radius:999px;padding:12px 20px;font:700 1rem var(--t);cursor:pointer}
+.flows button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+.gbox{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto;width:100%}
+.gbox svg{width:100%;height:100%}
+.gnum{position:absolute;left:0;right:0;bottom:4%;text-align:center}
+.gnum b{font-family:var(--d);font-size:clamp(3rem,6vw,5.4rem);font-weight:400}
+.pick{display:flex;gap:14px;align-items:center;background:rgba(255,253,249,.06);border:1px solid rgba(245,239,230,.15);border-radius:18px;padding:12px;max-width:540px}
+.pick img{width:72px;height:72px;border-radius:12px;object-fit:cover}.pick .btn{margin-left:auto;flex:none}
+/* moments */
+.moments{background:#f0e8dc;color:var(--ink)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mc{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;display:block}
+.mc img,.mc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.mc:hover img,.mc:hover video{transform:scale(1.05)}
+.mc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,38,0) 35%,rgba(20,22,38,.88))}
+.mc .t{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.mc .t h3{font-family:var(--d);font-weight:400;font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
+.mc .t p{margin:0 0 12px;font-size:.98rem;color:#efe8dc}
+.mc .pill{display:inline-block;background:var(--sand);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem}
+/* wheel */
+.wheel{height:300vh}
+.wheel .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;padding-top:60px}
+.ringtxt{position:absolute;width:150vmin;height:150vmin;opacity:.9}
+.disc{position:absolute;width:78vmin;height:78vmin;border-radius:50%;background:radial-gradient(circle at 40% 35%,#24857c,#1C6B65 60%,#124b46)}
+.items{position:absolute;width:118vmin;height:118vmin}
+.items a{position:absolute;left:50%;top:50%;width:21vmin;height:21vmin;margin:-10.5vmin;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.items a img{width:100%;height:100%;object-fit:cover}
+.wheel .center{position:relative;z-index:3;text-align:center;max-width:380px;padding:0 20px}
+.wheel .center h3{font-family:var(--d);font-weight:400;font-size:clamp(2.2rem,4.2vw,3.8rem);margin:0;letter-spacing:-.03em}
+.wheel .center p{margin:.4em 0 1em;color:#e6e0d6}
+/* reviews */
+.reviews{background:var(--sand);color:var(--ink)}
+.rhead{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:end;margin-bottom:28px}
+.big{font-family:var(--d);font-size:5rem;line-height:1}
+.bars div{display:grid;grid-template-columns:40px 1fr 34px;gap:10px;align-items:center;font-size:.9rem;margin:5px 0}
+.bars i{height:8px;border-radius:4px;background:#e3ddd2;overflow:hidden}.bars i b{display:block;height:100%;background:var(--mari)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{border:1.5px solid #cfc6b8;background:#fff;border-radius:999px;padding:8px 16px;font:700 .9rem var(--t);cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px;scrollbar-width:thin}
+.rv{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.rv h4{margin:0;font-size:1.05rem}.rv p{margin:0;font-size:.95rem;color:#3e3b46}
+.rv .meta{font-size:.8rem;color:#7b756b;margin-top:auto}
+.rnote{font-size:.85rem;color:#6a6458;margin-top:6px}
+/* trial + faq */
+.trial{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.trial .stepz{display:grid;gap:12px;margin-top:20px}
+.trial .stepz div{display:flex;gap:14px;align-items:flex-start;background:rgba(255,253,249,.06);border:1px solid rgba(245,239,230,.14);border-radius:16px;padding:14px 16px}
+.trial .stepz b.n{font-family:var(--d);font-size:1.8rem;font-weight:400;color:var(--mari);line-height:1}
+.trial img{border-radius:26px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.faq details{border-bottom:1px solid rgba(245,239,230,.18);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.12rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--mari);font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:#e6e0d6;margin:10px 0 0;max-width:760px}
+footer{background:#10111c;padding:60px 0 120px;font-size:.92rem;color:#c9c2b6}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+footer a{display:block;text-decoration:none;margin:6px 0}
+footer h5{margin:0 0 10px;color:var(--sand);font-size:.95rem}
+.fine{margin-top:36px;font-size:.8rem;color:#8d877b;max-width:900px}
+@media(max-width:1100px){.grid5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  nav.top{padding:12px 16px}nav.top .links a.hide{display:none}
+  .hero{height:auto;min-height:0}.hero .inner{grid-template-columns:1fr;padding:150px 16px 40px;gap:26px}
+  .hero .shade{background:linear-gradient(180deg,rgba(22,24,39,.7),rgba(22,24,39,.85))}
+  .hcard{justify-self:center;transform:none}
+  .wrap{padding:0 16px}.sec{padding:76px 0}
+  .grid5{grid-template-columns:repeat(2,1fr);gap:12px}.pc h3{font-size:1.2rem}.pc .b{padding:12px}
+  .compare,.rhead,.gauge,.trial,footer .cols{grid-template-columns:1fr}
+  .mrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.mc{scroll-snap-align:start}
+  .layers{height:260vh}.layers .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:128px 16px 16px;gap:10px;align-content:start}
+  .layers .stage h2{font-size:2.3rem}.layers .stage .ink{display:none}
+  .stack{height:60vh}.pc .r{flex-wrap:wrap}.stack .pant{left:0;right:46%;top:0;bottom:30%}.ly{left:2%;right:50%;height:70px}.lab{width:44%;font-size:.8rem;padding:8px 10px}.lab b{font-size:1rem}
+  .pick{flex-wrap:wrap}.kitcard{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media(max-width:520px){.grid5 .pc:nth-child(n){}.hero h1{font-size:2.9rem}.priceline b{font-size:2rem}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="ann">Founding price: 15% off until 28 Feb 2027 · pre-orders ship from 1 Feb · 60-day trial</div>
+<nav class="top" id="nav">
+  <a href="index.html"><img src="assets/logo-wordmark-light.svg" alt="Kinara home"></a>
+  <div class="links">
+    <a href="shop.html" data-cursor="link">Shop</a><a class="hide" href="fit.html" data-cursor="link">Find your fit</a><a class="hide" href="care.html" data-cursor="link">Washing</a><a class="hide" href="trial.html" data-cursor="link">60-day trial</a>
+    <a class="bag" href="checkout.html" data-cursor="link">Bag <span id="bagN">0</span></a>
+  </div>
+</nav></header>
+
+<!-- 1 HERO: commerce first -->
+<section class="hero" id="hero">
+  <canvas id="heroPlate" aria-hidden="true"></canvas>
+  <video class="rainvid" src="assets/video/rain-window.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="inner">
+    <div>
+      <p class="eyebrow">Period underwear · XS to 4XL · made for Indian homes</p>
+      <h1 class="d" data-split>Period underwear for heavy nights</h1>
+      <p class="lede">Three pairs: Day, Heavy and Night (up to 80 ml, design target). Wash with your clothes, dry inside the sleeve. Try them through two periods, and if they don't work for you we refund up to three pairs.</p>
+      <div class="rate"><span class="st">★★★★★</span><b id="avgAll">4.8</b><span><span id="nAll">30</span> reviews</span><span class="sample">sample</span></div>
+      <div class="priceline"><span>Starter kit, 3 pairs</span><b>₹1,529</b><s>₹1,799</s><em>founding price</em></div>
+      <div class="ctas">
+        <a class="btn teal" data-magnetic data-cursor="link" href="product.html?kit=starter">Shop the Starter kit <span class="arr">→</span></a>
+        <a class="btn ghost" data-cursor="link" href="#gauge">Find my absorbency</a>
+      </div>
+      <div class="trust"><span>60-day trial</span><span>Free size exchange</span><span>COD available</span><span>Free delivery above ₹999</span></div>
+    </div>
+    <div class="hcard" id="hcard">
+      <div class="ph"><img id="hImg" src="assets/img/p-night.jpg" alt="Kinara Night, flat lay"></div>
+      <div class="tabs" role="group" aria-label="Pick a pair">
+        <button aria-pressed="false" data-p="day">Day</button><button aria-pressed="false" data-p="heavy">Heavy</button><button aria-pressed="true" data-p="night">Night</button>
+      </div>
+      <div class="row"><div><b id="hName">Kinara Night</b><div style="font-size:.85rem;color:#5b574f" id="hSub">up to 80 ml · overnight</div></div><div style="text-align:right"><b id="hPrice">₹722</b><div style="font-size:.8rem;color:#8d877b"><s id="hMrp">₹849</s></div></div></div>
+      <div class="row" style="padding-top:4px"><span style="font-size:.85rem"><span class="st" style="font-size:.85rem">★★★★★</span> <b id="hRate">4.8</b> <span class="sample" style="color:#5b574f">sample</span></span><a class="btn teal" id="hGo" href="product.html?id=night" style="min-height:40px;padding:8px 16px;font-size:.9rem">View</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 USE-CASE BANDS (from B, responsive) -->
+<section class="band" aria-label="When people wear it">
+  <svg viewBox="0 0 1600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="wv" d="M-100,170 C200,60 400,280 600,170 S1000,60 1200,170 S1500,280 1800,170"/><path id="wv2" d="M-100,262 C220,170 420,330 640,250 S1040,160 1260,250 S1560,320 1800,240"/></defs>
+    <path d="M-100,170 C200,60 400,280 600,170 S1000,60 1200,170 S1500,280 1800,170" stroke="#1C6B65" stroke-width="92" fill="none"/>
+    <text font-family="Young Serif" font-size="46" fill="#F3EBDD"><textPath id="tp1" href="#wv" startOffset="0">heavy nights · overnight trains · due any day · exam week · first week at the new job · Pune monsoon · heavy nights · overnight trains · due any day · exam week ·</textPath></text>
+    <text font-family="Mukta" font-weight="800" font-size="30" fill="#1F2235"><textPath id="tp2" href="#wv2" startOffset="0">DUE ANY DAY · WHITE TROUSERS · GYM AT 7 · SLEEPER BUS · DUE ANY DAY · WHITE TROUSERS · GYM AT 7 · SLEEPER BUS · DUE ANY DAY · WHITE TROUSERS ·</textPath></text>
+  </svg>
+</section>
+
+<!-- 3 RANGE -->
+<section class="range sec" id="range">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--teal)">The range</p>
+    <h2 class="d" data-split="scroll">Three absorbencies, two kits</h2>
+    <p style="max-width:620px;color:#5b574f;margin:0 0 28px">Every pair comes in XS to 4XL, in ink, river teal and clay blush. Most people need two or three pairs for one period, which is why the kits exist.</p>
+    <div class="grid5" id="grid"></div>
+    <div class="compare">
+      <div><b>₹245</b>heavy-flow pads for one period (20 pads at ₹12.25)</div>
+      <div><b>₹111</b>a period on the Starter kit, spread over 100 washes (design target)</div>
+      <div><b>2-3</b>pairs most people need per period; the Starter kit covers one heavy day and night</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 LAYERS from the actual underwear -->
+<section class="layers" id="layers">
+  <div class="stage">
+    <div>
+      <p class="eyebrow">Inside the Night pair</p>
+      <h2 class="d" data-split="scroll">Four layers in the gusset</h2>
+      <p class="ink" style="max-width:460px">The rest is soft cotton underwear. Scroll to take the gusset apart. Absorbency, drying time and wash life are design targets; lab results against IS 17514:2025 come before the first pair ships.</p>
+    </div>
+    <div class="stack" id="stack">
+      <div class="pant" id="pant"><img src="assets/img/p-night.jpg" alt="Kinara Night pair"></div>
+      <div class="ly ly4" data-y="3"></div><div class="ly ly3" data-y="2"></div><div class="ly ly2" data-y="1"></div><div class="ly ly1" data-y="0"></div>
+      <div class="drop" id="drop"></div>
+      <div class="lab" style="top:6%"><b>Cotton top layer</b>Against your skin, like any underwear.</div>
+      <div class="lab" style="top:29%"><b>Wicking layer</b>Pulls flow down and away from you.</div>
+      <div class="lab" style="top:52%"><b>Absorbent core</b>Holds the flow. Longest at the back in Night.</div>
+      <div class="lab" style="top:75%"><b>Leak barrier</b>A thin laminate between the core and your sheets.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FLOW PICKER -->
+<section class="sec" id="gauge">
+  <div class="wrap gauge">
+    <div>
+      <p class="eyebrow">Tap your flow</p>
+      <h2 class="d">How heavy is your heaviest day?</h2>
+      <p class="ink" style="max-width:500px">An NHS leaflet puts a typical period at 30-40 ml in total and a heavy one at 80 ml or more. Pick the day you worry about most.</p>
+      <div class="flows" id="flows">
+        <button aria-pressed="false" data-ml="15" data-p="day">Spotting or light</button>
+        <button aria-pressed="false" data-ml="40" data-p="heavy">Heavy, daytime</button>
+        <button aria-pressed="true" data-ml="80" data-p="night">Heavy night</button>
+      </div>
+      <div class="pick" id="pick"></div>
+      <p style="margin-top:16px"><a href="fit.html" class="mari" data-cursor="link">Not sure of your size? Take the 30-second fit finder →</a></p>
+    </div>
+    <div class="gbox">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs><clipPath id="pantyClip"><path d="M40 70 Q200 50 360 70 L345 150 Q300 175 262 236 Q232 300 214 345 Q200 356 186 345 Q168 300 138 236 Q100 175 55 150 Z"/></clipPath></defs>
+        <path d="M40 70 Q200 50 360 70 L345 150 Q300 175 262 236 Q232 300 214 345 Q200 356 186 345 Q168 300 138 236 Q100 175 55 150 Z" fill="#23263c" stroke="rgba(245,239,230,.35)" stroke-width="2"/>
+        <g clip-path="url(#pantyClip)"><path id="wave" fill="#2a9d91" opacity=".92"/><path id="wave2" fill="#1C6B65" opacity=".8"/></g>
+        <path d="M40 70 Q200 50 360 70" fill="none" stroke="#E3A33A" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="gnum"><b id="mlNum">80</b><b style="font-size:2rem"> ml</b><div class="mono" style="opacity:.7">design target</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SHOP BY MOMENT -->
+<section class="moments sec" id="moments">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--teal)">Shop by moment</p>
+    <h2 class="d" data-split="scroll" style="color:var(--ink)">Where people wear it</h2>
+    <div class="mrow">
+      <a class="mc" href="product.html?id=night" data-cursor="link"><img src="assets/img/sleep.jpg" alt="A woman asleep in her own room" loading="lazy"><div class="t"><h3>Heavy nights</h3><p>Night pair, up to 80 ml, longest core at the back for side sleepers.</p><span class="pill">Kinara Night · ₹722</span></div></a>
+      <a class="mc" href="product.html?kit=starter" data-cursor="link"><video src="assets/video/train-monsoon.mp4" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><h3>Travel</h3><p>Overnight trains and sleeper buses. Change in the morning, fold the used pair into the pouch.</p><span class="pill">Starter kit + pouch · ₹1,529</span></div></a>
+      <a class="mc" href="product.html?id=day" data-cursor="link"><img src="assets/img/office.jpg" alt="A woman in white trousers at work" loading="lazy"><div class="t"><h3>Due any day</h3><p>Wear Day when your period could start. If it starts in class or at work, you're covered.</p><span class="pill">Kinara Day · ₹424</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 KIT WHEEL -->
+<section class="wheel" id="wheel">
+  <div class="stage">
+    <svg class="ringtxt" id="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="circ" d="M500,500 m-430,0 a430,430 0 1,1 860,0 a430,430 0 1,1 -860,0"/></defs>
+      <text font-family="Young Serif" font-size="58" fill="#F5EFE6" letter-spacing="6"><textPath href="#circ">STARTER KIT · FULL-CYCLE KIT · NIGHT · HEAVY · DAY · XS TO 4XL · 60-DAY TRIAL · </textPath></text></svg>
+    <div class="disc"></div>
+    <div class="items" id="items"></div>
+    <div class="center" id="center"></div>
+  </div>
+</section>
+
+<!-- 8 REVIEWS -->
+<section class="reviews sec" id="reviews">
+  <div class="wrap">
+    <div class="rhead">
+      <div><p class="eyebrow" style="color:var(--teal)">Reviews <span class="sample">sample</span></p><h2 class="d" style="color:var(--ink)">What wearers say</h2>
+        <div style="display:flex;align-items:center;gap:14px"><span class="big" id="rAvg">4.8</span><div><span class="st">★★★★★</span><div style="font-size:.9rem;color:#5b574f"><span id="rN">30</span> sample reviews</div></div></div></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="chips" id="rchips" role="group" aria-label="Filter reviews"></div>
+    <div class="rtrack" id="rtrack" data-cursor="drag" data-cursor-label="drag"></div>
+    <p class="rnote">These are sample reviews written to show the layout before launch. They are not from customers and will be replaced with verified-buyer reviews.</p>
+  </div>
+</section>
+
+<!-- 9 TRIAL -->
+<section class="sec" id="trial">
+  <div class="wrap trial">
+    <div>
+      <p class="eyebrow">60-day trial</p>
+      <h2 class="d" data-split="scroll">Try it through two periods</h2>
+      <p class="ink" style="max-width:520px">If Kinara doesn't work for you within 60 days of delivery, we refund up to three pairs. You don't send them back. One trial per mobile number.</p>
+      <div class="stepz">
+        <div><b class="n">1</b><span><b>Wear it on your heaviest night.</b> Add a pad the first time if that helps you trust it.</span></div>
+        <div><b class="n">2</b><span><b>Rinse cold, wash with clothes, dry in the sleeve.</b> No hot water, no fabric softener.</span></div>
+        <div><b class="n">3</b><span><b>Not for you?</b> Message us within 60 days and the refund goes back to your payment method.</span></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn teal" data-magnetic data-cursor="link" href="product.html?kit=starter">Start with the Starter kit · ₹1,529 <span class="arr">→</span></a></p>
+    </div>
+    <img src="assets/img/boxopen.jpg" alt="Kinara Starter kit, open box with three pairs, pouch and drying sleeve" loading="lazy">
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="sec faq" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="d">Before you order</h2>
+    <details><summary>Will I feel damp on heavy days?</summary><p>The top layer is designed to pull flow down into the core so the surface stays drier to touch. On your heaviest day, change once during the day as you would a pad. Wear times are design targets until lab tests are done.</p></details>
+    <details><summary>Is it thick? Will it show a panty line?</summary><p>Day is close to normal underwear. Night has a longer, thicker core, which you can feel but which is cut to sit flat under trousers.</p></details>
+    <details><summary>Is there a risk of toxic shock syndrome (TSS)?</summary><p>The NHS links TSS to products worn inside the body, such as tampons and menstrual cups. Period underwear is worn outside the body, like a pad. We have not found a study on period underwear and TSS specifically, so we make no claim either way. If you feel unwell during your period, see a doctor.</p></details>
+    <details><summary>Does it help with endometriosis or period pain?</summary><p>No. Kinara holds flow; it does not treat any condition. If you have very heavy or painful periods, please see a gynaecologist.</p></details>
+    <details><summary>How do I wash and dry it in a PG or hostel?</summary><p>Rinse in cold water until it runs clear, then wash with your clothes (no softener, no bleach). Dry inside the drying sleeve that comes with every kit, so it can hang with your clothes. <a href="care.html" class="mari">Full care guide</a>.</p></details>
+    <details><summary>How many pairs do I need?</summary><p>Most people use two or three pairs for one period, depending on flow and how often they can wash. The Starter kit (one of each) covers a heavy day and night; the Full-cycle kit (six pairs) covers a whole period without washing every day.</p></details>
+    <p style="margin-top:20px"><a href="faq.html" class="mari">All questions →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="assets/logo-wordmark-light.svg" alt="Kinara" style="height:30px;margin-bottom:12px"><p>Period underwear for heavy nights in shared homes. Launching in Bengaluru and Pune.</p></div>
+      <div><h5>Shop</h5><a href="shop.html">All products</a><a href="product.html?kit=starter">Starter kit</a><a href="product.html?kit=cycle">Full-cycle kit</a><a href="product.html?id=night">Kinara Night</a></div>
+      <div><h5>Help</h5><a href="fit.html">Fit finder</a><a href="care.html">Washing and drying</a><a href="trial.html">60-day trial</a><a href="faq.html">Questions</a></div>
+      <div><h5>Order</h5><a href="checkout.html">Bag and checkout</a><span>COD +₹49 · free delivery above ₹999</span></div>
+    </div>
+    <p class="fine">Concept site for a GTM assignment. Kinara is a working name. Prices, absorbency (15, 40 and 80 ml), wash life and drying times are design targets and launch assumptions, to be verified by an accredited lab against IS 17514:2025 and OEKO-TEX Standard 100 before any pair ships. Reviews on this site are samples, not customer reviews. Payment is a stub; no money moves.</p>
+  </div>
+</footer>
+
+<a class="kitcard" id="kitcard" href="product.html?kit=starter" data-cursor="link"><img src="assets/img/box.jpg" alt=""><div><b>Starter kit · 3 pairs</b><span>₹1,529 founding price · 60-day trial</span></div><span class="go">→</span></a>
+
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+const E = window.KE, RM = E.RM, K = window.KINARA, RV = window.KINARA_REVIEWS.items;
+const rs = (n) => "₹" + Math.round(n).toLocaleString("en-IN"), fp = (p) => Math.round(p * (1 - K.preorderOff));
+E.cursor(); E.magnetic(); E.reveal();
+
+// bag count from the shared store (same key family as app.js)
+try { const b = JSON.parse(localStorage.getItem("kinara-bag") || localStorage.getItem("kinara_bag") || "[]"); document.getElementById("bagN").textContent = (Array.isArray(b) ? b : b.items || []).reduce((s, i) => s + (i.qty || 1), 0); } catch (e) {}
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60), { passive: true });
+
+// ratings
+const avg = (pid) => { const r = RV.filter((x) => !pid || x.p === pid); return { a: r.reduce((s, x) => s + x.stars, 0) / r.length, n: r.length }; };
+const all = avg(); document.getElementById("avgAll").textContent = all.a.toFixed(1); document.getElementById("nAll").textContent = all.n;
+
+// hero plate + product card
+E.plate(document.getElementById("heroPlate"), { image: "assets/img/pg-night.jpg", map: 0.22, shadow: "#141626", mid: "#6b5a48", high: "#f3dfc0", halCol: "#ffb86b", hal: 0.6, lensR: 0.15, focus: [0.72, 0.45], zoom: 1.02 });
+const PS = { day: { sub: "up to 15 ml · light days, due any day" }, heavy: { sub: "up to 40 ml · daytime, heavy days" }, night: { sub: "up to 80 ml · overnight" } };
+document.querySelectorAll("#hcard .tabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#hcard .tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const p = K.products.find((x) => x.id === b.dataset.p), img = document.getElementById("hImg");
+  gsap.to(img, { opacity: 0, duration: .2, onComplete: () => { img.src = `assets/img/p-${p.id}.jpg`; img.alt = p.name + ", flat lay"; gsap.to(img, { opacity: 1, duration: .35 }); } });
+  document.getElementById("hName").textContent = p.name; document.getElementById("hSub").textContent = PS[p.id].sub;
+  document.getElementById("hPrice").textContent = rs(fp(p.price)); document.getElementById("hMrp").textContent = rs(p.price);
+  document.getElementById("hRate").textContent = avg(p.id).a.toFixed(1); document.getElementById("hGo").href = "product.html?id=" + p.id;
+});
+document.getElementById("hRate").textContent = avg("night").a.toFixed(1);
+
+// sticky kit card after hero
+const kit = document.getElementById("kitcard");
+ScrollTrigger.create({ trigger: "#range", start: "top 70%", end: "max", onEnter: () => kit.classList.add("on"), onLeaveBack: () => kit.classList.remove("on") });
+ScrollTrigger.create({ trigger: "footer", start: "top bottom", onEnter: () => kit.classList.remove("on"), onLeaveBack: () => kit.classList.add("on") });
+
+// bands drift with scroll velocity
+let o1 = 0, o2 = -40; const tp1 = document.getElementById("tp1"), tp2 = document.getElementById("tp2");
+if (!RM) gsap.ticker.add(() => { const v = 1 + (E.lenis ? Math.abs(E.lenis.velocity) * .12 : 0); o1 -= .04 * v; o2 += .05 * v; if (o1 < -50) o1 = 0; if (o2 > 0) o2 = -50; tp1.setAttribute("startOffset", o1 + "%"); tp2.setAttribute("startOffset", o2 + "%"); });
+
+// range grid
+const LV = { day: 1, heavy: 3, night: 4 }, ALT = { day: "studio-yoga.jpg", heavy: "studio-plus.jpg", night: "label.jpg" };
+const meter = (l, t) => `<span class="meter">${[1, 2, 3, 4].map((n) => `<i class="${n <= l ? "on" : ""}"></i>`).join("")} ${t}</span>`;
+const pcards = K.products.map((p) => { const r = avg(p.id); return `<a class="pc" href="product.html?id=${p.id}" data-cursor="link">${p.id === "night" ? '<span class="tag">Most chosen</span>' : ""}<div class="ph"><img src="assets/img/p-${p.id}.jpg" alt="${p.name}" loading="lazy"><img class="alt" src="assets/img/${ALT[p.id]}" alt="" loading="lazy"></div><div class="b"><span class="s">${p.short}</span><h3>${p.name}</h3><span class="r"><span class="st" style="font-size:.85rem">★★★★★</span><b>${r.a.toFixed(1)}</b> (${r.n}) <span class="sample">sample</span></span>${meter(LV[p.id], "up to " + p.ml + " ml")}<div class="p"><b>${rs(fp(p.price))}</b><s>${rs(p.price)}</s></div><span class="add">Choose size</span></div></a>`; });
+const kcards = K.kits.map((k) => { const r = avg(k.id), pairs = Object.values(k.items).reduce((a, b) => a + b, 0); return `<a class="pc" href="product.html?kit=${k.id}" data-cursor="link"><span class="tag ${k.id === "starter" ? "" : "t"}">${k.id === "starter" ? "Best first order" : "Best value"}</span><div class="ph"><img src="${k.img}" alt="Kinara ${k.name}" loading="lazy"><img class="alt" src="assets/img/${k.id === "starter" ? "boxopen.jpg" : "pouch-brand.jpg"}" alt="" loading="lazy"></div><div class="b"><span class="s">${k.pairsLabel} · ${rs(fp(k.price) / pairs)} a pair</span><h3>${k.name}</h3><span class="r"><span class="st" style="font-size:.85rem">★★★★★</span><b>${r.a.toFixed(1)}</b> (${r.n}) <span class="sample">sample</span></span><span class="s">${Object.entries(k.items).map(([id, n]) => n + " × " + id[0].toUpperCase() + id.slice(1)).join(" · ")} + pouch + sleeve</span><div class="p"><b>${rs(fp(k.price))}</b><s>${rs(k.price)}</s></div><span class="add">Choose size</span></div></a>`; });
+document.getElementById("grid").innerHTML = [kcards[0], ...pcards.reverse(), kcards[1]].join("");
+E.tilt && E.tilt(".pc");
+
+// layers: the gusset comes out of the Night pair
+const lys = [...document.querySelectorAll(".ly")], labs = [...document.querySelectorAll(".lab")], drop = document.getElementById("drop"), pant = document.getElementById("pant");
+gsap.set(lys, { rotateX: 62, rotateZ: -8, scale: .35, y: 40 });
+const tl = gsap.timeline({ scrollTrigger: { trigger: "#layers", start: "top top", end: "bottom bottom", scrub: 1 } });
+tl.to(pant, { scale: .55, opacity: .18, filter: "blur(2px)", duration: .8 }, 0)
+  .to(lys, { opacity: 1, scale: 1, duration: .5 }, .25);
+lys.forEach((l) => tl.to(l, { y: (+l.dataset.y - 1.5) * (innerWidth < 900 ? 62 : 105), duration: 1, ease: "none" }, .5));
+tl.to(lys, { rotateZ: 0, duration: 1 }, .5).to(labs, { opacity: 1, stagger: .15, duration: .4 }, .9)
+  .fromTo(drop, { y: 0, scale: 1, opacity: 1 }, { y: "30vh", scale: .5, duration: .8, ease: "power2.in" }, 1.3)
+  .to(drop, { opacity: 0, scale: .1, duration: .2 }, 2.1)
+  .to(".ly3", { boxShadow: "0 0 0 3px #2a9d91, 0 30px 60px rgba(0,0,0,.35)", duration: .3 }, 2.1);
+
+// flow gauge
+const lv = { v: 80, target: 80, vel: 0 }, wave = document.getElementById("wave"), wave2 = document.getElementById("wave2"), mlNum = document.getElementById("mlNum");
+function waveD(level, t, amp, ph) { const y = 345 - (level / 80) * 290; let d = `M0 ${y}`; for (let x = 0; x <= 400; x += 10) d += ` L${x} ${y + Math.sin(x / 38 + t * 2.4 + ph) * amp}`; return d + " L400 400 L0 400 Z"; }
+gsap.ticker.add((t, dt) => { const k = 90, c = 11, a = -k * (lv.v - lv.target) - c * lv.vel; lv.vel += a * (Math.min(dt, 50) / 1000); lv.v += lv.vel * (Math.min(dt, 50) / 1000);
+  wave.setAttribute("d", waveD(lv.v, t, 7, 0)); wave2.setAttribute("d", waveD(lv.v - 3, t, 5, 2)); mlNum.textContent = Math.max(0, Math.round(lv.v)); });
+function pick(btn) {
+  document.querySelectorAll("#flows button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  lv.target = +btn.dataset.ml; const p = K.products.find((x) => x.id === btn.dataset.p);
+  document.getElementById("pick").innerHTML = `<img src="assets/img/p-${p.id}.jpg" alt=""><div><b>${p.name}</b><div style="opacity:.75;font-size:.9rem">up to ${p.ml} ml · XS to 4XL · ${rs(fp(p.price))}</div></div><a class="btn teal" data-cursor="link" href="product.html?id=${p.id}">Choose size <span class="arr">→</span></a>`;
+}
+document.querySelectorAll("#flows button").forEach((b) => b.onclick = () => pick(b)); pick(document.querySelector("#flows [aria-pressed=true]"));
+
+// kit wheel + chooser
+const items = [
+  { n: "Starter kit", s: "3 pairs · one of each · pouch + drying sleeve", p: "₹1,529", img: "assets/img/box.jpg", h: "product.html?kit=starter" },
+  { n: "Kinara Night", s: "up to 80 ml · overnight · XS to 4XL", p: "₹722", img: "assets/img/p-night.jpg", h: "product.html?id=night" },
+  { n: "Full-cycle kit", s: "6 pairs · a whole period without daily washing", p: "₹2,889", img: "assets/img/boxopen.jpg", h: "product.html?kit=cycle" },
+  { n: "Kinara Heavy", s: "up to 40 ml · daytime on heavy days", p: "₹552", img: "assets/img/p-heavy.jpg", h: "product.html?id=heavy" },
+  { n: "Kinara Day", s: "up to 15 ml · light days and due any day", p: "₹424", img: "assets/img/p-day.jpg", h: "product.html?id=day" },
+  { n: "Carry pouch", s: "comes with every kit, for the used pair", p: "in kits", img: "assets/img/pouch-brand.jpg", h: "product.html?kit=starter" },
+];
+const box = document.getElementById("items"), center = document.getElementById("center");
+box.innerHTML = items.map((it) => `<a href="${it.h}" data-cursor="link" data-cursor-label="${it.p}"><img src="${it.img}" alt="${it.n}"></a>`).join("");
+const els = [...box.children]; let act = -1;
+function place(rot) {
+  const R = box.clientWidth / 2;
+  els.forEach((el, i) => { const a = (i / els.length) * Math.PI * 2 + rot - Math.PI / 2; el.style.transform = `translate(${Math.cos(a) * R}px,${Math.sin(a) * R}px) rotate(${(a + Math.PI / 2) * 57.3 * .15}deg) scale(${.75 + .45 * Math.max(0, -Math.sin(a))})`; el.style.zIndex = Math.round(10 - Math.sin(a) * 10); });
+  const front = ((Math.round(-rot / (Math.PI * 2 / els.length)) % els.length) + els.length) % els.length;
+  if (front !== act) { act = front; const it = items[act]; center.innerHTML = `<p class="mono" style="color:var(--mari)">${act + 1} / ${items.length} · scroll to turn</p><h3>${it.n}</h3><p>${it.s}</p><a class="btn teal" href="${it.h}" data-cursor="link">Choose · ${it.p} <span class="arr">→</span></a>`; }
+}
+let rot = 0; place(0);
+ScrollTrigger.create({ trigger: "#wheel", start: "top top", end: "bottom bottom", scrub: 1, onUpdate: (st) => { rot = -st.progress * Math.PI * 2 * (1 - 1 / els.length); place(rot); document.getElementById("ring").style.transform = `rotate(${st.progress * 140}deg)`; } });
+addEventListener("resize", () => place(rot));
+
+// reviews
+document.getElementById("rAvg").textContent = all.a.toFixed(1); document.getElementById("rN").textContent = all.n;
+document.getElementById("bars").innerHTML = [5, 4, 3, 2, 1].map((s) => { const n = RV.filter((r) => r.stars === s).length; return `<div><span>${s} ★</span><i><b style="width:${n / RV.length * 100}%"></b></i><span>${n}</span></div>`; }).join("");
+const RF = [["", "All"], ["night", "Night"], ["heavy", "Heavy"], ["day", "Day"], ["starter", "Starter kit"], ["cycle", "Full-cycle kit"]];
+const rchips = document.getElementById("rchips"), rtrack = document.getElementById("rtrack");
+function showR(pid) {
+  rchips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === pid)));
+  const name = Object.fromEntries(RF);
+  rtrack.innerHTML = RV.filter((r) => !pid || r.p === pid).map((r) => `<article class="rv"><span class="st">${"★".repeat(r.stars)}<span style="opacity:.25">${"★".repeat(5 - r.stars)}</span></span><h4>${r.title}</h4><p>${r.text}</p><span class="meta">${r.name}, ${r.city} · ${name[r.p]} · size ${r.size} · ${r.flow} flow · <span class="sample">sample</span></span></article>`).join("");
+  rtrack.scrollLeft = 0;
+}
+rchips.innerHTML = RF.map(([p, n]) => { const c = p ? avg(p) : all; return `<button data-p="${p}" aria-pressed="false">${n} · ${c.a.toFixed(1)}</button>`; }).join("");
+rchips.querySelectorAll("button").forEach((b) => b.onclick = () => showR(b.dataset.p)); showR("");
+// drag to scroll on desktop
+let dx = null; rtrack.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { dx = e.clientX + rtrack.scrollLeft; rtrack.style.scrollSnapType = "none"; } });
+addEventListener("pointermove", (e) => { if (dx !== null) rtrack.scrollLeft = dx - e.clientX; });
+addEventListener("pointerup", () => { if (dx !== null) { dx = null; rtrack.style.scrollSnapType = ""; } });
+</script>
+</body>
+</html>

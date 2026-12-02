@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | Kinara</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/kinara.css">
+</head>
+<body data-page="checkout">
+<main>
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <h1 style="font-size:2.4rem">Checkout</h1>
+      <p class="small muted" style="margin-top:-8px">Secure checkout · no account needed · ships from 1 February 2027</p>
+      <div class="co mt">
+        <form id="co" novalidate>
+          <div class="card">
+            <h3>1. Contact</h3>
+            <div class="row2">
+              <div class="field"><label for="phone">Mobile number</label><input id="phone" inputmode="tel" autocomplete="tel-national" placeholder="98xxxxxxxx" required aria-describedby="phone-err"><div class="err" id="phone-err" hidden></div></div>
+              <div class="field"><label for="email">Email <span class="muted" style="font-weight:400">(optional)</span></label><input id="email" type="email" autocomplete="email" aria-describedby="email-err"><div class="err" id="email-err" hidden></div></div>
+            </div>
+            <label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="wa" checked style="width:auto;min-height:0;accent-color:var(--teal)"> Send order and delivery updates on WhatsApp</label>
+          </div>
+
+          <div class="card mt-s">
+            <h3>2. Delivery address</h3>
+            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name" required aria-describedby="name-err"><div class="err" id="name-err" hidden></div></div>
+            <div class="row2">
+              <div class="field"><label for="pin">PIN code</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" required aria-describedby="pin-err"><div class="err" id="pin-err" hidden></div></div>
+              <div class="field"><label for="city">City and state</label><input id="city" readonly tabindex="-1" placeholder="Fills from PIN code" style="background:var(--sand-2)"></div>
+            </div>
+            <div class="field"><label for="line1">Flat, house, hostel or PG name</label><input id="line1" autocomplete="address-line1" required aria-describedby="line1-err"><div class="err" id="line1-err" hidden></div></div>
+            <div class="field"><label for="line2">Street, area</label><input id="line2" autocomplete="address-line2" required aria-describedby="line2-err"><div class="err" id="line2-err" hidden></div></div>
+            <div class="field"><label for="landmark">Landmark <span class="muted" style="font-weight:400">(optional)</span></label><input id="landmark"></div>
+          </div>
+
+          <div class="card mt-s">
+            <h3>3. Delivery</h3>
+            <div class="pay-opts" id="shipOpts">
+              <label><input type="radio" name="ship" value="std" checked> <span style="flex:1">Standard · 2 to 4 days after dispatch</span> <b id="stdPrice"></b></label>
+              <label><input type="radio" name="ship" value="exp"> <span style="flex:1">Express · next day after dispatch</span> <b id="expPrice"></b></label>
+            </div>
+            <p class="small muted mt-s">Plain outer packaging with no product name.</p>
+          </div>
+
+          <div class="card mt-s">
+            <h3>4. Payment</h3>
+            <div class="pay-opts">
+              <label><input type="radio" name="pay" value="upi" checked> UPI (GPay, PhonePe, Paytm, any UPI app)</label>
+              <label><input type="radio" name="pay" value="card"> Credit or debit card</label>
+              <label><input type="radio" name="pay" value="nb"> Netbanking</label>
+              <label><input type="radio" name="pay" value="cod"> <span style="flex:1">Cash on delivery</span> <span class="small muted" id="codNote"></span></label>
+            </div>
+            <p class="small muted mt-s">You pay securely on the payment provider's page. Cancel any time before it ships for a full refund.</p>
+          </div>
+
+          <div class="err mt-s" id="formErr" role="alert" hidden></div>
+          <button class="btn block mt" id="placeBtn" type="submit"></button>
+          <p class="tiny muted center mt-s">By placing the order you agree to the <a href="trial.html">trial terms</a>. Demo site: no payment is taken; details stay in this browser.</p>
+        </form>
+
+        <aside class="co-summary">
+          <div class="card">
+            <h3>Order summary</h3>
+            <div id="sumLines" class="grid" style="gap:10px"></div>
+            <details style="margin:14px 0 4px;background:var(--sand)"><summary class="small">Have a creator or referral code?</summary><div class="a"><div style="display:flex;gap:8px"><input id="code" placeholder="Enter code" aria-label="Code"><button class="btn ghost sm" type="button" id="applyCode" style="min-height:48px">Apply</button></div><div class="small mt-s" id="codeMsg" aria-live="polite"></div></div></details>
+            <div id="sumTotals"></div>
+          </div>
+          <div class="note ok small mt-s">60-day trial: if it doesn't work for you, we refund up to 3 pairs from this order. You don't send them back.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script>
+/* =====================================================================
+   PAYMENT GATEWAY STUB. This is the only part of the flow not built.
+   In production, createPaymentOrder() calls OUR server, which creates a
+   gateway order (e.g. Razorpay Orders API: POST /v1/orders with amount in
+   paise, currency INR, receipt = our order id) using secret keys that must
+   never be in the browser. The browser then opens the gateway checkout
+   (Razorpay Checkout.js) with the returned order_id, and the server
+   verifies the payment signature in a webhook before confirming the order.
+   ===================================================================== */
+async function createPaymentOrder(order) {
+  // TODO(gateway): replace with: const res = await fetch("/api/payments/orders", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({orderId: order.id, amount: order.total})});
+  console.info("[createPaymentOrder] stub called; no gateway call made", { id: order.id, amountPaise: order.total * 100, method: order.payment });
+  return { status: "stubbed", gatewayOrderId: null };
+}
+
+const K = window.KINARA, $ = (s) => document.getElementById(s);
+let coupon = "";
+const opts = () => ({ express: document.querySelector("input[name=ship]:checked").value === "exp", cod: document.querySelector("input[name=pay]:checked").value === "cod", coupon });
+function draw() {
+  const items = K.bag.items(), t = K.bag.totals(opts());
+  if (!items.length) { document.querySelector(".co").innerHTML = `<div class="card center" style="grid-column:1/-1;padding:40px"><p class="display" style="font-size:1.8rem">Your bag is empty</p><a class="btn" href="product.html?kit=starter">See the Starter kit</a></div>`; return; }
+  $("stdPrice").textContent = t.sub >= K.shipFreeAbove ? "Free" : K.rs(K.ship);
+  $("expPrice").textContent = K.rs(K.express);
+  $("codNote").textContent = `+${K.rs(K.codFee)} handling`;
+  $("sumLines").innerHTML = items.map((i) => `<div class="line" style="background:var(--sand)"><img src="${i.img}" alt=""><div><b>${K.esc(i.name)}</b><div class="small muted">${K.esc(i.detail)} · qty ${i.qty}</div></div><b>${K.rs(i.price * i.qty)}</b></div>`).join("");
+  $("sumTotals").innerHTML = `
+    <div class="sum-row"><span>Price (${t.pairs} ${t.pairs === 1 ? "pair" : "pairs"})</span><span>${K.rs(t.mrp)}</span></div>
+    <div class="sum-row" style="color:var(--teal)"><span>Founding price saving</span><span>−${K.rs(t.saved)}</span></div>
+    ${t.coupon ? `<div class="sum-row" style="color:var(--teal)"><span>Code ${K.esc(coupon)}</span><span>−${K.rs(t.coupon)}</span></div>` : ""}
+    <div class="sum-row"><span>Delivery</span><span>${t.ship ? K.rs(t.ship) : "Free"}</span></div>
+    ${t.cod ? `<div class="sum-row"><span>Cash on delivery</span><span>${K.rs(t.cod)}</span></div>` : ""}
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <div class="sum-row" style="font-size:1.25rem"><b>Total</b><b>${K.rs(t.total)}</b></div><p class="tiny muted" style="margin:0">Includes GST.</p>`;
+  $("placeBtn").textContent = opts().cod ? `Place order · pay ${K.rs(t.total)} on delivery` : `Pay ${K.rs(t.total)}`;
+}
+document.querySelectorAll("input[name=ship],input[name=pay]").forEach((r) => r.addEventListener("change", draw));
+document.addEventListener("bag:change", draw);
+$("applyCode").onclick = () => {
+  const c = $("code").value.trim().toUpperCase();
+  if (K.coupons[c]) { coupon = c; $("codeMsg").innerHTML = `<span style="color:var(--teal);font-weight:700">${K.rs(K.coupons[c])} off applied.</span>`; }
+  else { coupon = ""; $("codeMsg").innerHTML = `<span class="err">That code isn't valid. Check the spelling, or ask the person who shared it.</span>`; }
+  draw();
+};
+$("pin").addEventListener("input", () => {
+  const v = $("pin").value.replace(/\D/g, "").slice(0, 6); $("pin").value = v;
+  const hit = v.length === 6 && K.pins.find((c) => c.pre.some((p) => v.startsWith(p)));
+  $("city").value = hit ? `${hit.city}, ${hit.state}` : "";
+});
+function setErr(id, msg) { const box = $(id + "-err"); if (!box) return; box.textContent = msg || ""; box.hidden = !msg; $(id).setAttribute("aria-invalid", msg ? "true" : "false"); }
+const fieldChecks = {
+  phone: (v) => /^(\+?91)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")) ? "" : "Enter a 10-digit Indian mobile number.",
+  email: (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Check the email, or leave it blank.",
+  name: (v) => v.length >= 2 ? "" : "Enter the name for delivery.",
+  pin: (v) => !/^\d{6}$/.test(v) ? "Enter a 6-digit PIN code." : !$("city").value ? "We deliver to Bengaluru (560xxx) and Pune (411xxx, 412xxx) first." : "",
+  line1: (v) => v ? "" : "Add a flat, house, hostel or PG name.",
+  line2: (v) => v ? "" : "Add the street and area.",
+};
+Object.keys(fieldChecks).forEach((id) => {
+  const recheck = () => { if ($(id).getAttribute("aria-invalid") === "true") setErr(id, fieldChecks[id]($(id).value.trim())); };
+  $(id).addEventListener("input", recheck); $(id).addEventListener("blur", recheck);
+});
+$("co").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = (id) => $(id).value.trim();
+  const checks = Object.entries(fieldChecks).map(([id, fn]) => [id, fn(v(id))]);
+  checks.forEach(([id, m]) => setErr(id, m));
+  const bad = checks.find(([, m]) => m);
+  if (bad) { $(bad[0]).focus(); $("formErr").textContent = "Please fix the highlighted fields."; $("formErr").hidden = false; return; }
+  $("formErr").hidden = true;
+  const t = K.bag.totals(opts());
+  const order = { id: "KN" + Date.now().toString().slice(-7), at: new Date().toISOString(), items: K.bag.items(), ...t, couponCode: coupon || null,
+    payment: document.querySelector("input[name=pay]:checked").value, express: opts().express, whatsapp: $("wa").checked,
+    address: { name: v("name"), phone: v("phone"), email: v("email"), pin: v("pin"), city: $("city").value, line1: v("line1"), line2: v("line2"), landmark: v("landmark") } };
+  $("placeBtn").disabled = true; $("placeBtn").textContent = "Placing order…";
+  if (order.payment !== "cod") { const res = await createPaymentOrder(order); order.gateway = res; }
+  const orders = K.store.get("kinara_orders", []); orders.push(order); K.store.set("kinara_orders", orders);
+  K.bag.clear();
+  location.href = `order.html?id=${order.id}`;
+});
+draw();
+</script>
+</body>
+</html>

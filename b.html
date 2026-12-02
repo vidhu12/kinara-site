@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinara · Direction B · Due any day</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--bg:#F3EBDD;--ink1:#1F2235;--ink2:#E3A33A;--acc:#1C6B65}
+body{background:var(--bg);color:var(--ink1);transition:background-color .7s}
+/* riso paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cur-ring,.cur-dot{mix-blend-mode:normal;color:var(--ink1)}.cur-dot{background:var(--ink1)}
+nav.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+nav.top img{height:30px}
+nav.top a{font-weight:700;text-decoration:none;margin-left:20px}
+.bag{border:2px solid var(--ink1);border-radius:999px;padding:7px 15px;font-weight:800;margin-left:20px}
+
+/* B1 hero: two-ink misregistered type */
+.hero{position:relative;min-height:100svh;padding:110px 28px 40px;overflow:hidden}
+.ink{position:relative;font-size:clamp(5rem,21vw,23rem);line-height:.78;letter-spacing:-.05em;margin:0}
+.ink .l{display:block;position:relative}
+.ink .a,.ink .b{display:block}
+.ink .b{position:absolute;inset:0;color:var(--ink2);mix-blend-mode:multiply}
+.ink .a{color:var(--ink1);mix-blend-mode:multiply}
+.vidword{position:relative;display:inline-block}
+.hero .sub{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:64px;flex-wrap:wrap}
+.hero .sub p{max-width:500px;font-size:1.2rem;margin:0}
+.tape{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--ink1);color:var(--bg);padding:18px 28px;font-weight:800;font-size:1.05rem;text-decoration:none;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink2)}
+.tape::before,.tape::after{content:"";position:absolute;top:-10px;width:56px;height:22px;background:rgba(227,163,58,.55);transform:rotate(-8deg)}
+.tape::before{left:-16px}.tape::after{right:-14px;transform:rotate(10deg)}
+.sticker{position:absolute;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;font-size:1.05rem;box-shadow:3px 4px 0 rgba(31,34,53,.25);touch-action:none;user-select:none}
+.sticker small{display:block;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.s1{background:var(--ink2);right:9%;top:16%;transform:rotate(12deg)}
+.s2{background:var(--acc);color:#fff;right:24%;top:46%;transform:rotate(-9deg);width:130px;height:130px}
+.s3{background:var(--blush);right:4%;top:56%;transform:rotate(6deg);width:120px;height:120px}
+
+/* B2 calendar */
+.cal{padding:100px 28px;display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1320px;margin:0 auto;align-items:center}
+.cal h2{font-size:clamp(3rem,7vw,7rem);margin:0}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#fffaf1;border:2px solid var(--ink1);padding:14px;box-shadow:8px 8px 0 var(--ink1)}
+.grid7 .h{font-size:.75rem;font-weight:800;text-align:center;opacity:.6}
+.grid7 button{aspect-ratio:1/1;border:1.5px solid rgba(31,34,53,.25);background:transparent;font:700 1rem var(--t);cursor:pointer;color:var(--ink1);border-radius:6px}
+.grid7 button:hover{border-color:var(--ink1)}
+.grid7 button.sel{background:var(--ink2);border-color:var(--ink1)}
+.grid7 button.past{opacity:.3}
+.count{margin-top:22px;font-size:1.25rem}
+.count b{font-family:var(--d);font-weight:400;font-size:3.4rem;display:block;line-height:1}
+
+/* B3 curved marquee */
+.band{height:340px;position:relative;overflow:hidden}
+.band svg{position:absolute;left:-5%;width:110%;height:100%}
+
+/* B6 kits as taped polaroids */
+.kits{padding:90px 28px;max-width:1320px;margin:0 auto}
+.kits h2{font-size:clamp(3rem,7vw,7rem);margin:0 0 40px}
+.pol{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.pc{background:#fffdf8;padding:14px 14px 20px;box-shadow:0 14px 30px rgba(31,34,53,.18);position:relative;transform-style:preserve-3d;text-decoration:none;color:inherit}
+.pc:nth-child(1){transform:rotate(-2deg)}.pc:nth-child(2){transform:rotate(1.5deg)}.pc:nth-child(3){transform:rotate(-1deg)}
+.pc img{aspect-ratio:1/1;object-fit:cover;width:100%;transform:translateZ(40px)}
+.pc::before{content:"";position:absolute;top:-12px;left:40%;width:80px;height:26px;background:rgba(227,163,58,.6);transform:rotate(-4deg)}
+.pc h3{font-family:var(--d);font-weight:400;font-size:1.7rem;margin:14px 0 2px}
+.pc .pr{font-weight:800;font-size:1.2rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips span{border:1.5px solid var(--ink1);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700}
+
+/* B7 receipt */
+.rcpt{padding:80px 28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1200px;margin:0 auto;align-items:start}
+.paper{background:#fff;font-family:ui-monospace,Menlo,monospace;font-size:15px;padding:24px 26px;box-shadow:0 18px 40px rgba(0,0,0,.15);clip-path:inset(0 0 100% 0);position:relative}
+.paper::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 6px 0,#fff 6px,transparent 6.5px) 0 0/12px 12px}
+.paper .r{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #ddd}
+.stamp{display:inline-block;border:4px solid var(--acc);color:var(--acc);font-weight:900;padding:10px 18px;transform:rotate(-8deg);font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;margin-top:20px}
+
+/* B8 sticky notes */
+.notes{padding:60px 28px 120px;max-width:1320px;margin:0 auto}
+.notes h2{font-size:clamp(3rem,7vw,7rem);margin:0 0 30px}
+.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.note{perspective:900px;height:230px}
+.note .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.note:hover .in,.note:focus-within .in{transform:rotateY(180deg)}
+.note .f,.note .bk{position:absolute;inset:0;backface-visibility:hidden;padding:20px;box-shadow:3px 5px 0 rgba(31,34,53,.18);font-size:1.05rem}
+.note .f{background:#f6d57a;font-family:var(--d);font-size:1.45rem;line-height:1.15}
+.note:nth-child(2) .f{background:#e9c5b6}.note:nth-child(3) .f{background:#bfd8cf}.note:nth-child(4) .f{background:#f2e3c4}
+.note .bk{background:#fffdf8;transform:rotateY(180deg)}
+.note-dir{position:fixed;left:22px;bottom:22px;z-index:61;font-size:12px;background:var(--ink1);color:var(--bg);padding:6px 10px;border-radius:8px}
+@media(max-width:900px){.cal,.rcpt{grid-template-columns:1fr}.pol{grid-template-columns:1fr}.ng{grid-template-columns:1fr 1fr}.sticker{display:none}}
+</style>
+</head>
+<body>
+<nav class="top"><img src="assets/logo-wordmark.svg" alt="kinara"><div><a href="#kits" data-cursor="link">Shop</a><a href="#cal" data-cursor="link">Due date</a><span class="bag">Bag 0</span></div></nav>
+
+<section class="hero" id="hero">
+  <p class="mono" style="margin:0 0 10px">Reusable period underwear · Bengaluru and Pune · <span lang="hi" style="text-transform:none;font-family:var(--t);font-weight:700">बस आने ही वाला है</span></p>
+  <h1 class="ink d" id="ink" aria-label="Due any day">
+    <span class="l"><span class="a">Due</span><span class="b" aria-hidden="true">Due</span></span>
+    <span class="l"><span class="a">any day</span><span class="b" aria-hidden="true">any day</span></span>
+  </h1>
+  <div class="sub">
+    <p>Wear Kinara Day when your period could start any time, Night when it's heavy, and stop carrying a pad "just in case". 15, 40 or 80 ml, XS to 4XL.</p>
+    <a class="tape" data-magnetic data-cursor="link" href="#kits">Get the Starter kit · ₹1,529 →</a>
+  </div>
+  <div class="sticker s1" data-drag data-cursor="drag" data-cursor-label="drag">60-day<br>trial<small>3 pairs refunded</small></div>
+  <div class="sticker s2" data-drag data-cursor="drag" data-cursor-label="drag">80 ml<small>night pair</small></div>
+  <div class="sticker s3" data-drag data-cursor="drag" data-cursor-label="drag">XS–4XL<small>free exchange</small></div>
+</section>
+
+<section class="band" aria-label="When people wear it">
+  <svg viewBox="0 0 1600 340" preserveAspectRatio="none"><defs><path id="wv" d="M0,170 C200,60 400,280 600,170 S1000,60 1200,170 S1500,280 1700,170"/><path id="wv2" d="M0,250 C220,150 420,330 640,240 S1040,140 1260,240 S1560,320 1760,230"/></defs>
+    <path d="M0,170 C200,60 400,280 600,170 S1000,60 1200,170 S1500,280 1700,170" stroke="#1C6B65" stroke-width="92" fill="none"/>
+    <text font-family="Young Serif" font-size="46" fill="#F3EBDD"><textPath id="tp1" href="#wv" startOffset="0">heavy nights · fourteen-hour trains · exam week · first week at the new job · Pune monsoon · heavy nights · fourteen-hour trains · exam week ·</textPath></text>
+    <text font-family="Mukta" font-weight="800" font-size="30" fill="#1F2235"><textPath id="tp2" href="#wv2" startOffset="0">DUE ANY DAY · WHITE TROUSERS · GYM AT 7 · SLEEPOVER · DUE ANY DAY · WHITE TROUSERS · GYM AT 7 · SLEEPOVER · DUE ANY DAY ·</textPath></text>
+  </svg>
+</section>
+
+<section class="cal" id="cal">
+  <div>
+    <p class="mono">Tap your next due date</p>
+    <h2 class="d">When is it due?</h2>
+    <div class="count" id="count">Pick a date and we'll tell you when to order.</div>
+  </div>
+  <div class="grid7" id="grid"></div>
+</section>
+
+<section class="kits" id="kits">
+  <h2 class="d" data-split="scroll">Kits, taped to the wall</h2>
+  <div class="pol">
+    <a class="pc" data-tilt href="#" data-cursor="link"><img src="assets/img/box.jpg" alt="Starter kit"><h3>Starter kit</h3><div class="pr">₹1,529 <s style="opacity:.5;font-weight:400">₹1,799</s></div><div>One Day, one Heavy, one Night. Pouch and drying sleeve.</div><div class="chips"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span><span>3XL</span><span>4XL</span></div></a>
+    <a class="pc" data-tilt href="#" data-cursor="link"><img src="assets/img/p-night.jpg" alt="Kinara Night"><h3>Kinara Night</h3><div class="pr">₹722 <s style="opacity:.5;font-weight:400">₹849</s></div><div>Up to 80 ml overnight. Core runs high up the back.</div><div class="chips"><span>High-waist</span><span>Boyshort</span></div></a>
+    <a class="pc" data-tilt href="#" data-cursor="link"><img src="assets/img/boxopen.jpg" alt="Full-cycle kit"><h3>Full-cycle kit</h3><div class="pr">₹2,889 <s style="opacity:.5;font-weight:400">₹3,399</s></div><div>Six pairs, enough for a 5-day period washing daily.</div><div class="chips"><span>₹482 a pair</span></div></a>
+  </div>
+</section>
+
+<section class="rcpt" id="rcpt">
+  <div>
+    <p class="mono">What a heavy period costs</p>
+    <h2 class="d" style="font-size:clamp(3rem,6vw,6rem);margin:0">Count the wrappers</h2>
+    <p style="max-width:440px">Twenty premium XL pads a period at ₹12.25 each (BigBasket and Nykaa prices, 2 Dec 2026), against one Full-cycle kit if it lasts two years. Wash life is a design target. For average flow, the cost comes out about the same as pads.</p>
+    <div class="stamp" id="stamp">60-day trial</div>
+  </div>
+  <div class="paper" id="paper">
+    <div style="text-align:center;font-weight:800">KINARA · 1 YEAR OF HEAVY PERIODS</div><br>
+    <div class="r"><span>Pads, 20 × ₹12.25</span><span>₹245 / cycle</span></div>
+    <div class="r"><span>× 13 cycles</span><span data-count="3185" data-prefix="₹">₹3,185</span></div>
+    <div class="r"><span>Two years of pads</span><span data-count="6370" data-prefix="₹">₹6,370</span></div>
+    <div class="r"><span>Kinara Full-cycle kit (6 pairs)</span><span>₹2,889</span></div>
+    <div class="r" style="font-weight:800"><span>Difference over 2 years</span><span data-count="3481" data-prefix="₹">₹3,481</span></div>
+    <br><div style="text-align:center;font-size:12px">if the kit lasts 2 years · design target</div>
+  </div>
+</section>
+
+<section class="notes">
+  <h2 class="d">Hostel questions</h2>
+  <div class="ng">
+    <div class="note" tabindex="0" data-cursor="link" data-cursor-label="flip"><div class="in"><div class="f">Can I wash it in a bucket?</div><div class="bk">Yes. Cold rinse until it runs clear, then a bucket with any mild detergent. No softener, no bleach.</div></div></div>
+    <div class="note" tabindex="0" data-cursor="link" data-cursor-label="flip"><div class="in"><div class="f">Will my roommate see it drying?</div><div class="bk">The mesh drying sleeve hangs on any hook, gives you privacy and still lets air through.</div></div></div>
+    <div class="note" tabindex="0" data-cursor="link" data-cursor-label="flip"><div class="in"><div class="f">What if it leaks in class?</div><div class="bk">Wear Night with a thin pad the first time. If it doesn't work for you, the 60-day trial refunds up to 3 pairs.</div></div></div>
+    <div class="note" tabindex="0" data-cursor="link" data-cursor-label="flip"><div class="in"><div class="f">Is it safe to wear all day?</div><div class="bk">Change within the wear times on each pair. TSS is linked to tampons and cups worn inside the body; see a doctor if anything feels wrong.</div></div></div>
+  </div>
+</section>
+
+<a class="kitcard" id="kitcard" href="#kits" data-cursor="link"><img src="assets/img/box.jpg" alt=""><div><b>Starter kit · 3 pairs</b><span>₹1,529 · arrives in 2 to 4 days</span></div><span class="go">→</span></a>
+<div class="note-dir mono">Direction B · style frame</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+const E = window.KE, RM = E.RM;
+E.cursor(); E.magnetic(); E.reveal(); E.tilt();
+// B1 misregistration: the marigold plate slips toward the cursor, drifts back when idle
+const bs = [...document.querySelectorAll(".ink .b")];
+if (!RM) gsap.ticker.add((t) => { const p = E.ptr; bs.forEach((b, i) => b.style.transform = `translate(${p.x * 10 + Math.sin(t * .7 + i) * 2}px,${-p.y * 8 + Math.cos(t * .6 + i) * 2}px)`); });
+gsap.from(".ink .l", { yPercent: 40, opacity: 0, duration: 1.1, stagger: .12, ease: "power4.out" });
+// draggable stickers with a little throw
+document.querySelectorAll("[data-drag]").forEach((el) => {
+  let sx, sy, ox = 0, oy = 0, drag = false;
+  el.addEventListener("pointerdown", (e) => { drag = true; el.setPointerCapture(e.pointerId); sx = e.clientX - ox; sy = e.clientY - oy; gsap.to(el, { scale: 1.08, duration: .2 }); });
+  el.addEventListener("pointermove", (e) => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; el.style.translate = `${ox}px ${oy}px`; });
+  el.addEventListener("pointerup", () => { drag = false; gsap.to(el, { scale: 1, duration: .5, ease: "elastic.out(1,.4)" }); });
+});
+// B3 curved marquee speeds up with scroll
+let o1 = 0, o2 = -40; const tp1 = document.getElementById("tp1"), tp2 = document.getElementById("tp2");
+if (!RM) gsap.ticker.add(() => { const v = 1 + (E.lenis ? Math.abs(E.lenis.velocity) * .12 : 0); o1 -= .04 * v; o2 += .05 * v; if (o1 < -50) o1 = 0; if (o2 > 0) o2 = -50; tp1.setAttribute("startOffset", o1 + "%"); tp2.setAttribute("startOffset", o2 + "%"); });
+// B2 calendar: tap a due date; page re-themes and tells you when to order
+const grid = document.getElementById("grid"), today = new Date(2027, 0, 20); // demo "today" after launch
+const first = new Date(today.getFullYear(), today.getMonth(), 1), days = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+grid.innerHTML = ["M", "T", "W", "T", "F", "S", "S"].map((d) => `<div class="h">${d}</div>`).join("") + Array((first.getDay() + 6) % 7).fill("<div></div>").join("") +
+  Array.from({ length: days }, (_, i) => `<button data-d="${i + 1}" class="${i + 1 < today.getDate() ? "past" : ""}" data-cursor="link">${i + 1}</button>`).join("");
+const themes = [{ bg: "#F3EBDD", i2: "#E3A33A" }, { bg: "#EFD9CF", i2: "#1C6B65" }, { bg: "#DCE9E4", i2: "#E3A33A" }];
+grid.addEventListener("click", (e) => { const b = e.target.closest("button[data-d]"); if (!b || b.classList.contains("past")) return;
+  grid.querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b));
+  const d = +b.dataset.d, left = d - today.getDate(), th = themes[d % 3];
+  document.body.style.backgroundColor = th.bg; document.documentElement.style.setProperty("--ink2", th.i2);
+  const order = left <= 3 ? "Order today and it arrives in 2 to 4 days in Bengaluru or Pune. Wear Day from tomorrow." : `Order by ${new Date(2027, 0, d - 4).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} and it arrives before you need it.`;
+  document.getElementById("count").innerHTML = `<b>Due in ${left} ${left === 1 ? "day" : "days"}</b>${order} <a class="tape" style="margin-top:16px" href="#kits" data-cursor="link">Add the Starter kit · ₹1,529 →</a>`;
+  gsap.from("#count b", { yPercent: 60, opacity: 0, duration: .6, ease: "back.out(2)" });
+});
+// B7 receipt prints on scroll; stamp slams in
+gsap.to("#paper", { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: "#rcpt", start: "top 70%", end: "top 15%", scrub: true } });
+gsap.from("#stamp", { scale: 3, opacity: 0, rotate: -30, duration: .5, ease: "back.out(3)", scrollTrigger: { trigger: "#rcpt", start: "top 30%" } });
+// sticky kit card after hero
+ScrollTrigger.create({ trigger: ".band", start: "top 70%", onEnter: () => kitcard.classList.add("on"), onLeaveBack: () => kitcard.classList.remove("on") });
+</script>
+</body>
+</html>

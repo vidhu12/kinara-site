@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinara</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/kinara.css">
+</head>
+<body data-page="shop">
+<main>
+  <section style="padding-top:26px">
+    <div class="wrap">
+      <p class="small"><a href="shop.html">Shop</a> / <span id="crumb"></span></p>
+      <div class="pdp">
+        <div>
+          <div class="gallery"><div class="thumbs" id="thumbs"></div><div class="main"><img id="mainImg" src="" alt=""></div></div>
+          <p class="img-note">Illustrative images, generated for this concept.</p>
+        </div>
+        <div>
+          <span class="eyebrow" id="short"></span>
+          <h1 id="name" style="font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.2em"></h1>
+          <a href="#reviews" id="rating" style="text-decoration:none"></a>
+          <div class="mt-s" id="meter"></div>
+          <p class="price mt-s" style="font-size:1.6rem" id="price"></p>
+          <p class="small muted" style="margin-top:-8px" id="priceNote"></p>
+          <p id="blurb"></p>
+
+          <div class="field"><label>Choose</label><div class="variant-tabs" id="variants"></div></div>
+          <div class="field" id="styleField"><label>Style</label><div class="choice" id="styleChoice"></div></div>
+          <div class="field"><label>Colour: <span id="colName" style="font-weight:400"></span></label><div class="swatches" id="swatches"></div></div>
+          <div class="field"><label style="display:flex;justify-content:space-between">Size <button class="link-btn small" id="sizeGuideBtn" type="button">Size guide</button></label>
+            <div class="choice" id="sizeChoice"></div><div class="err" id="sizeErr" hidden>Choose a size to continue.</div></div>
+          <div class="buy-row mt-s">
+            <div class="qty"><button id="minus" aria-label="Fewer">−</button><span id="q" aria-live="polite">1</span><button id="plus" aria-label="More">+</button></div>
+            <button class="btn" id="add">Add to bag</button>
+          </div>
+          <div id="upsell"></div>
+          <div class="perks" id="perks"></div>
+          <div class="card mt-s" style="padding:14px 16px">
+            <form id="pinForm" style="display:flex;gap:8px;align-items:end" novalidate><div style="flex:1"><label for="pin" class="small">Check delivery</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN code"></div><button class="btn ghost sm" style="min-height:48px">Check</button></form>
+            <div class="small mt-s" id="pinOut" aria-live="polite"></div>
+          </div>
+
+          <div class="mt">
+            <details open><summary>What it's designed for</summary><div class="a" id="wear"></div></details>
+            <details><summary>Lab reports</summary><div class="a">Absorbency (IS 17514:2025, new and after declared washes) and harmful substances including PFAS (OEKO-TEX Standard 100, Class 2) will be tested by an accredited lab and published here before the first pair ships. Until then, every number on this page is a design target.</div></details>
+            <details><summary>Materials</summary><div class="a">Body: 92% cotton, 8% elastane. Gusset: cotton top layer, polyester wicking layer, microfibre absorbent core, polyurethane laminate (PUL) barrier. No silver or other antimicrobial treatment is added.</div></details>
+            <details><summary>Washing and drying</summary><div class="a">Rinse in cold water, wash with your clothes (no softener or bleach), dry inside out indoors or in shade, never on a heater. <a href="care.html">Full guide</a>.</div></details>
+            <details><summary>Delivery, exchanges and the trial</summary><div class="a">Ships from 1 February 2027 to Bengaluru and Pune in plain packaging. Free delivery above ₹999. Free size exchange within 30 days if unworn with the hygiene liner on. <a href="trial.html">60-day trial</a>: up to 3 pairs refunded, no return.</div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" id="reviews">
+    <div class="wrap">
+      <h2>Reviews</h2>
+      <div class="sample-banner"><b>Sample reviews.</b> Placeholders written to show this layout. They are not from customers and must be replaced with verified-buyer reviews before launch.</div>
+      <div class="split" style="align-items:start;grid-template-columns:.7fr 1.3fr">
+        <div><div id="revSum"></div><div class="hist mt-s" id="hist"></div><div class="mt"><label class="small">Filter by flow</label><div class="chips" id="flowChips"></div></div></div>
+        <div class="grid" id="revList" style="gap:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="wrap"><h2>Goes well with</h2><div class="grid g3 mt" id="others"></div></div></section>
+
+  <div class="overlay" id="sizeModal"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sgT">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sgT" style="margin:0;font-size:1.7rem">Size guide</h2><button class="icon-btn" id="sgClose">Close</button></div>
+    <p class="small muted">Measure your waist at the narrowest point and your hips at the widest. Between two sizes? Take the larger one for Night.</p>
+    <div class="row2"><div><label for="sgW" class="small">Waist (cm)</label><input id="sgW" type="number" inputmode="numeric" placeholder="e.g. 76"></div><div><label for="sgH" class="small">Hips (cm)</label><input id="sgH" type="number" inputmode="numeric" placeholder="e.g. 100"></div></div>
+    <p id="sgOut" class="mt-s" aria-live="polite"></p>
+    <table class="plain mt-s"><thead><tr><th>Size</th><th>Waist (cm)</th><th>Hips (cm)</th></tr></thead><tbody id="sgRows"></tbody></table>
+  </div></div>
+
+  <div class="sticky-atc" id="sticky"><div style="flex:1"><b id="stName"></b><div class="small" id="stPrice"></div></div><button class="btn" id="stAdd">Add to bag</button></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/sizing.js"></script>
+<script>
+  const K = window.KINARA, $ = (s) => document.getElementById(s), I = K.icon;
+  const qs = new URLSearchParams(location.search);
+  const kit = K.kitById(qs.get("kit"));
+  const p = kit ? null : (K.byId(qs.get("id")) || K.byId("night"));
+  if (!kit && !K.byId(qs.get("id")) && qs.get("id")) history.replaceState(null, "", "product.html?id=night");
+  const item = kit || p;
+  const name = kit ? `${kit.name} (${kit.pairsLabel})` : p.name;
+  document.title = `${name} | Kinara`;
+  $("crumb").textContent = name; $("name").textContent = name;
+  $("short").textContent = kit ? `${Object.entries(kit.items).map(([id, n]) => `${n} × ${K.byId(id).name.replace("Kinara ", "")}`).join(" · ")}` : p.short;
+  $("rating").innerHTML = K.ratingLine(kit ? null : p.id);
+  $("meter").innerHTML = kit ? `<span class="pill">${kit.pairsLabel} · Day 15 ml · Heavy 40 ml · Night 80 ml</span>` : K.meter(p.level, `designed for up to ${p.ml} ml`);
+  const list = kit ? kit.price : p.price, mrp = list, fp = K.founding(list);
+  $("price").innerHTML = `${K.rs(fp)} <s class="muted" style="font-weight:400;font-size:1.1rem">${K.rs(mrp)}</s> <span class="save" style="font-size:1rem">save ${K.rs(mrp - fp)}</span>`;
+  $("priceNote").textContent = `Founding price until ${K.foundingEnds}${kit ? ` · ${K.rs(fp / K.kitPairs(kit))} a pair · ${K.rs(K.founding(K.kitSingles(kit)) - fp)} less than buying single pairs` : ""} · incl. GST`;
+  $("blurb").textContent = kit ? kit.note : p.blurb;
+  $("wear").innerHTML = kit ? `<p>Day: up to 8 hours on a light day. Heavy: 6 to 8 hours on a heavy day. Night: up to 12 hours overnight.</p><p class="small muted">Design targets pending lab tests. On your first heavy day, check after a few hours until you know your own timing.</p>`
+    : `<p>${p.wear}.</p><p class="small muted">Design target pending lab tests to IS 17514:2025. Everyone's flow is different: on your first heavy day, check after a few hours until you know your own timing.</p>`;
+
+  // gallery
+  const imgs = kit ? [kit.img, kit.id === "starter" ? "assets/img/boxopen.jpg" : "assets/img/box.jpg", "assets/img/label.jpg", "assets/img/pouch-brand.jpg"] : p.imgs;
+  const setImg = (src, b) => { $("mainImg").src = src; $("mainImg").alt = name; $("thumbs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-current", String(x === b))); };
+  $("thumbs").innerHTML = imgs.map((s, i) => `<button type="button" aria-label="Image ${i + 1}" aria-current="${i === 0}"><img src="${s}" alt=""></button>`).join("");
+  $("thumbs").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => setImg(imgs[i], b)));
+  setImg(imgs[0], $("thumbs").querySelector("button"));
+
+  // variants
+  $("variants").innerHTML = [...K.products.map((x) => [`product.html?id=${x.id}`, x.name.replace("Kinara ", ""), `${x.ml} ml · ${K.rs(K.founding(x.price))}`, !kit && x.id === p.id]),
+    ...K.kits.map((k) => [`product.html?kit=${k.id}`, k.name, `${k.pairsLabel} · ${K.rs(K.founding(k.price))}`, kit && kit.id === k.id])]
+    .map(([h, t, s, cur]) => `<a href="${h}" ${cur ? 'aria-current="page"' : ""}><b>${t}</b>${s}</a>`).join("");
+  $("variants").style.gridTemplateColumns = "repeat(auto-fit,minmax(120px,1fr))";
+
+  // options
+  if (kit) $("styleField").innerHTML = `<label>Style</label><p class="small muted" style="margin:0">High-waist brief for Heavy and Night, Hipster for Day. Message us after ordering to change styles.</p>`;
+  else $("styleChoice").innerHTML = p.styles.map((s, i) => `<input type="radio" name="style" id="st${i}" value="${s}" ${i ? "" : "checked"}><label for="st${i}">${s}</label>`).join("");
+  const cols = kit ? [...K.colours, { id: "mix", name: "Mixed (one of each)", hex: "conic-gradient(#1F2235 0 33%,#1C6B65 0 66%,#E7C3B4 0)" }] : K.colours;
+  let col = cols[kit ? cols.length - 1 : 0];
+  $("swatches").innerHTML = cols.map((c) => `<button type="button" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${c === col}" data-c="${c.id}"></button>`).join("");
+  $("colName").textContent = col.name;
+  $("swatches").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    col = cols.find((c) => c.id === b.dataset.c); $("colName").textContent = col.name;
+    $("swatches").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  $("sizeChoice").innerHTML = K.sizes.map((s) => `<input type="radio" name="size" id="sz${s.s}" value="${s.s}"><label for="sz${s.s}">${s.s}</label>`).join("");
+  const saved = K.store.get("kinara_size", null); if (saved && $("sz" + saved)) $("sz" + saved).checked = true;
+  let q = 1;
+  $("minus").onclick = () => { q = Math.max(1, q - 1); $("q").textContent = q; };
+  $("plus").onclick = () => { q = Math.min(10, q + 1); $("q").textContent = q; };
+  function add() {
+    const size = document.querySelector("input[name=size]:checked");
+    if (!size) { $("sizeErr").hidden = false; $("sizeChoice").scrollIntoView({ block: "center", behavior: "smooth" }); $("sizeChoice").querySelector("input").focus(); return; }
+    $("sizeErr").hidden = true; K.store.set("kinara_size", size.value);
+    if (kit) K.addKit(kit, { size: size.value, colour: col.id, qty: q });
+    else K.addProduct(p, { style: document.querySelector("input[name=style]:checked").value, size: size.value, colour: col.id, qty: q });
+    K.openBag();
+  }
+  $("add").onclick = add; $("stAdd").onclick = add;
+  $("stName").textContent = name; $("stPrice").innerHTML = `${K.rs(fp)} <s class="muted">${K.rs(mrp)}</s>`;
+  new IntersectionObserver(([e]) => $("sticky").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe($("add"));
+
+  // upsell: single pair -> Starter kit
+  if (!kit) {
+    const st = K.kitById("starter"), diff = K.founding(st.price) - fp;
+    $("upsell").innerHTML = `<div class="upsell"><img src="${st.img}" alt=""><div><b>Try all three for ${K.rs(diff)} more</b><div class="small">The Starter kit adds the other two absorbencies, a carry pouch and a drying sleeve. All three pairs are covered by the trial.</div></div><a class="btn sm" href="product.html?kit=starter">See kit</a></div>`;
+  } else if (kit.id === "starter") {
+    const cy = K.kitById("cycle");
+    $("upsell").innerHTML = `<div class="upsell"><img src="${cy.img}" alt=""><div><b>Need a full period's worth?</b><div class="small">The Full-cycle kit is 6 pairs at ${K.rs(K.founding(cy.price) / 6)} a pair.</div></div><a class="btn sm" href="product.html?kit=cycle">See kit</a></div>`;
+  }
+  $("perks").innerHTML = [[I.shield, "60-day trial: up to 3 pairs refunded, no return"], [I.ruler, "Free size exchange within 30 days"], [I.truck, `Ships from ${K.shipsFrom}, plain packaging`], [I.lock, "UPI, cards, netbanking or COD"]].map(([i, t]) => `<div>${i}<span>${t}</span></div>`).join("");
+
+  // PIN check
+  $("pinForm").onsubmit = (e) => {
+    e.preventDefault(); const v = $("pin").value.trim();
+    const hit = K.pins.find((c) => c.pre.some((pre) => v.startsWith(pre)));
+    $("pinOut").innerHTML = !/^\d{6}$/.test(v) ? `<span class="err">Enter a 6-digit PIN code.</span>`
+      : hit ? `<span style="color:var(--teal);font-weight:700">Delivers to ${hit.city}</span> in 2 to 4 days after ${K.shipsFrom}. Cash on delivery available.`
+      : `We deliver to Bengaluru and Pune first. <a href="faq.html#waitlist">Tell me when you reach my city</a>.`;
+  };
+
+  // size guide
+  const modal = $("sizeModal");
+  $("sgRows").innerHTML = K.sizes.map((s) => `<tr><td><b>${s.s}</b></td><td>${s.waist}</td><td>${s.hip}</td></tr>`).join("");
+  $("sizeGuideBtn").onclick = () => K.openDialog(modal, "#sgW");
+  $("sgClose").onclick = () => K.closeDialog(modal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) K.closeDialog(modal); });
+  const sgCalc = () => {
+    const r = K.sizeFor(+$("sgW").value || 0, +$("sgH").value || 0);
+    $("sgOut").innerHTML = !r ? "" : r.status === "ok" ? `Your size: <b>${r.size}</b>${!kit && p.id === "night" && r.between ? " (you're between sizes; we picked the larger for Night)" : ""}. <button class="link-btn" id="sgUse">Use ${r.size}</button>`
+      : r.status === "above" ? `That's above our 4XL. Extended sizes are planned for the second batch: <a href="faq.html#waitlist">join the waitlist</a>.`
+      : `That's below our XS. Smaller sizes come with the teen range later in 2027.`;
+    const u = $("sgUse"); if (u) u.onclick = () => { $("sz" + r.size).checked = true; K.closeDialog(modal); };
+  };
+  $("sgW").oninput = sgCalc; $("sgH").oninput = sgCalc;
+
+  // reviews
+  const revs = K.reviewsFor(kit ? null : p.id);
+  const r = K.ratingOf(kit ? null : p.id);
+  $("revSum").innerHTML = r ? `<p class="display" style="font-size:3rem;margin:0">${r.avg.toFixed(1)}</p>${K.stars(r.avg)}<p class="small muted">${r.n} sample reviews ${kit ? "across all pairs" : ""}</p>` : "";
+  $("hist").innerHTML = [5, 4, 3, 2, 1].map((s) => { const n = revs.filter((x) => x.stars === s).length; return `<div><span>${s} ★</span><span class="t"><span class="f" style="display:block;width:${revs.length ? (n / revs.length) * 100 : 0}%"></span></span><span>${n}</span></div>`; }).join("");
+  const flows = ["All", ...new Set(revs.map((x) => x.flow))];
+  let flow = "All";
+  const drawRevs = () => { $("revList").innerHTML = revs.filter((x) => flow === "All" || x.flow === flow).map((x) => `<article class="rev">${K.stars(x.stars)}<h4>${K.esc(x.title)}</h4><p class="small" style="margin:0">${K.esc(x.text)}</p><div class="who">${K.esc(x.name)}, ${x.city} · ${(K.byId(x.p)||K.kitById(x.p)).name} · size ${x.size} · ${x.flow} flow <span class="sample-tag">sample</span></div></article>`).join("") || `<p class="muted">No sample reviews for this filter.</p>`; };
+  $("flowChips").innerHTML = flows.map((f) => `<button type="button" aria-pressed="${f === flow}">${f}</button>`).join("");
+  $("flowChips").querySelectorAll("button").forEach((b) => b.onclick = () => { flow = b.textContent; $("flowChips").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawRevs(); });
+  drawRevs();
+  $("others").innerHTML = kit ? K.products.map(K.productCard).join("") : [...K.products.filter((x) => x.id !== p.id).map(K.productCard), K.kitCard(K.kitById("starter"))].join("");
+</script>
+</body>
+</html>

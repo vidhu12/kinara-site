@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order placed | Kinara</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/kinara.css">
+</head>
+<body data-page="order">
+<main><section><div class="wrap" style="max-width:820px" id="out"></div></section></main>
+<script src="assets/data.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const K = window.KINARA, id = new URLSearchParams(location.search).get("id");
+  const o = K.store.get("kinara_orders", []).find((x) => x.id === id);
+  const out = document.getElementById("out");
+  if (!o) { document.title = "Order not found | Kinara"; } if (!o) out.innerHTML = `<h1>We couldn't find that order</h1><p class="muted">Orders on this demo site are stored in the browser that placed them.</p><a class="btn" href="index.html">Back to Kinara</a>`;
+  else out.innerHTML = `
+    <span class="eyebrow">Order ${K.esc(o.id)}</span>
+    <h1 style="font-size:2.6rem">Thank you, ${K.esc(o.address.name.split(" ")[0])}. Your order is in.</h1>
+    <div class="note ${o.payment === "cod" ? "" : "warn"}">${o.payment === "cod" ? `You'll pay <b>${K.rs(o.total)}</b> on delivery.` : `<b>Demo:</b> the payment step is a stub (<code>createPaymentOrder()</code>). In production you'd have paid <b>${K.rs(o.total)}</b> on the gateway page before seeing this.`}</div>
+    <div class="card mt">
+      ${o.items.map((i) => `<div class="line" style="background:var(--sand);margin-bottom:8px"><img src="${i.img}" alt=""><div><b>${K.esc(i.name)}</b><div class="small muted">${K.esc(i.detail)} · qty ${i.qty}</div></div><b>${K.rs(i.price * i.qty)}</b></div>`).join("")}
+      ${o.coupon ? `<div class="sum-row small"><span>Code ${K.esc(o.couponCode)}</span><span>−${K.rs(o.coupon)}</span></div>` : ""}
+      <div class="sum-row small"><span>Delivery</span><span>${o.ship ? K.rs(o.ship) : "Free"}</span></div>
+      ${o.cod ? `<div class="sum-row small"><span>Cash on delivery</span><span>${K.rs(o.cod)}</span></div>` : ""}
+      <div class="sum-row"><span>${o.payment === "cod" ? "To pay on delivery" : "Total paid"}</span><b>${K.rs(o.total)}</b></div>
+      <div class="sum-row small muted"><span>Delivering to</span><span>${K.esc(o.address.line1)}, ${K.esc(o.address.line2)}, ${K.esc(o.address.city)} ${K.esc(o.address.pin)}</span></div>
+    </div>
+    <h2 class="mt">What happens next</h2>
+    <div class="steps">
+      <div class="step"><div><h3>Before ${K.shipsFrom}</h3><p class="muted" style="margin:0">We publish the lab reports and message ${o.whatsapp ? "you on WhatsApp" : "you"} when your order is packed.</p></div></div>
+      <div class="step"><div><h3>The day it arrives</h3><p class="muted" style="margin:0">Wash each pair once before wearing. For your first heavy night, wear Night with a thin pad.</p></div></div>
+      <div class="step"><div><h3>After your first period</h3><p class="muted" style="margin:0">We'll ask how it went. If it didn't work for you, the 60-day trial refunds up to 3 pairs, no return.</p></div></div>
+    </div>
+    <div class="mt" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="care.html">Read the washing guide</a><a class="btn ghost" href="index.html">Back to Kinara</a></div>`;
+</script>
+</body>
+</html>
