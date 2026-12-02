@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kinara</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/kinara.css?v=1796213095">
+<link rel="stylesheet" href="assets/kinara.css?v=1796213740">
 </head>
 <body data-page="shop">
 <main>
@@ -79,10 +79,10 @@
 
   <div class="sticky-atc" id="sticky"><div style="flex:1"><b id="stName"></b><div class="small" id="stPrice"></div></div><button class="btn" id="stAdd">Add to bag</button></div>
 </main>
-<script src="assets/data.js?v=1796213095"></script>
-<script src="assets/reviews.js?v=1796213095"></script>
-<script src="assets/app.js?v=1796213095"></script>
-<script src="assets/sizing.js?v=1796213095"></script>
+<script src="assets/data.js?v=1796213740"></script>
+<script src="assets/reviews.js?v=1796213740"></script>
+<script src="assets/app.js?v=1796213740"></script>
+<script src="assets/sizing.js?v=1796213740"></script>
 <script>
   const K = window.KINARA, $ = (s) => document.getElementById(s), I = K.icon;
   const qs = new URLSearchParams(location.search);
@@ -94,7 +94,7 @@
   document.title = `${name} | Kinara`;
   $("crumb").textContent = name; $("name").textContent = name; $("name").setAttribute("data-split", "");
   $("short").textContent = kit ? `${Object.entries(kit.items).map(([id, n]) => `${n} × ${K.byId(id).name.replace("Kinara ", "")}`).join(" · ")}` : p.short;
-  $("rating").innerHTML = K.ratingLine(kit ? null : p.id);
+  $("rating").innerHTML = K.ratingLine(kit ? kit.id : p.id);
   $("meter").innerHTML = kit ? `<span class="pill">${kit.pairsLabel} · Day 15 ml · Heavy 40 ml · Night 80 ml</span>` : K.meter(p.level, `designed for up to ${p.ml} ml`);
   const list = kit ? kit.price : p.price, mrp = list, fp = K.founding(list);
   $("price").innerHTML = `${K.rs(fp)} <s class="muted" style="font-weight:400;font-size:1.1rem">${K.rs(mrp)}</s> <span class="save" style="font-size:1rem">save ${K.rs(mrp - fp)}</span>`;
@@ -179,9 +179,9 @@
   $("sgW").oninput = sgCalc; $("sgH").oninput = sgCalc;
 
   // reviews
-  const revs = K.reviewsFor(kit ? null : p.id);
-  const r = K.ratingOf(kit ? null : p.id);
-  $("revSum").innerHTML = r ? `<p class="display" style="font-size:3rem;margin:0">${r.avg.toFixed(1)}</p>${K.stars(r.avg)}<p class="small muted">${r.n} sample reviews ${kit ? "across all pairs" : ""}</p>` : "";
+  const revs = K.reviewsFor(kit ? kit.id : p.id);
+  const r = K.ratingOf(kit ? kit.id : p.id);
+  $("revSum").innerHTML = r ? `<p class="display" style="font-size:3rem;margin:0">${r.avg.toFixed(1)}</p>${K.stars(r.avg)}<p class="small muted">${r.n} sample reviews</p>` : "";
   $("hist").innerHTML = [5, 4, 3, 2, 1].map((s) => { const n = revs.filter((x) => x.stars === s).length; return `<div><span>${s} ★</span><span class="t"><span class="f" style="display:block;width:${revs.length ? (n / revs.length) * 100 : 0}%"></span></span><span>${n}</span></div>`; }).join("");
   const flows = ["All", ...new Set(revs.map((x) => x.flow))];
   let flow = "All";
@@ -194,7 +194,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/engine.js?v=1796213095"></script>
+<script src="assets/engine.js?v=1796213740"></script>
 <script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>

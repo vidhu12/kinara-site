@@ -311,3 +311,5 @@ footer.site .fine{margin-top:36px;font-size:.8rem;color:#8d877b;max-width:900px}
 footer.site span{display:block;margin:6px 0}
 
 @media(max-width:900px){.wrap{padding:0 16px}section{padding:64px 0}footer.site .cols{grid-template-columns:1fr}}
+
+@media(max-width:600px){.cmp-t th:nth-child(4),.cmp-t td:nth-child(4){display:none}.cmp-t{min-width:440px}.cmp-t td{white-space:normal}}

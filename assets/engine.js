@@ -32,7 +32,7 @@
 
   // ---------- custom cursor: ring + dot with states ----------
   E.cursor = function () {
-    if (RM || matchMedia("(pointer: coarse)").matches) return;
+    if (RM || !matchMedia("(hover: hover) and (pointer: fine)").matches || innerWidth < 900) return;
     const ring = document.createElement("div"), dot = document.createElement("div"), lab = document.createElement("div");
     ring.className = "cur-ring"; dot.className = "cur-dot"; lab.className = "cur-lab";
     document.body.append(ring, dot, lab); document.documentElement.classList.add("has-cursor");
