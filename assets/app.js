@@ -1,4 +1,4 @@
-// Kinara site v2: shared layout, bag, drawer, helpers. Everything stays in this browser (localStorage).
+// Kinara site v3: shared layout, bag, drawer, helpers. Everything stays in this browser (localStorage).
 (function () {
   const K = window.KINARA;
   const R = window.KINARA_REVIEWS || { items: [] };
@@ -38,7 +38,7 @@
   K.ratingOf = (pid) => { const r = K.reviewsFor(pid); return r.length ? { avg: r.reduce((s, x) => s + x.stars, 0) / r.length, n: r.length } : null; };
   K.ratingLine = (pid) => { const r = K.ratingOf(pid); return r ? `<span class="rating">${K.stars(r.avg)} <b>${r.avg.toFixed(1)}</b> (${r.n}) <span class="sample-tag" title="Placeholder reviews for this concept site">sample</span></span>` : ""; };
   K.meter = (level, label) => `<span class="meter" aria-label="Absorbency ${level} of 4">${[1, 2, 3, 4].map((n) => `<i class="${n <= level ? "on" : ""}"></i>`).join("")}${label ? `<b>${label}</b>` : ""}</span>`;
-  K.productCard = (p) => `<a class="pcard" href="product.html?id=${p.id}">
+  K.productCard = (p) => `<a class="pcard" href="product.html?id=${p.id}" data-cursor="link">
     ${p.badge ? `<span class="tag badge">${p.badge}</span>` : ""}
     <div class="ph"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><img class="alt" src="${p.imgs[1]}" alt="" loading="lazy"></div>
     <div class="body"><span class="eyebrow" style="margin:0">${p.short}</span><h3>${p.name}</h3>
@@ -48,41 +48,41 @@
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="small muted">XS to 4XL</span><span class="swatch-row">${K.colours.map((c) => `<i style="background:${c.hex}"></i>`).join("")}</span></div></div></a>`;
   K.kitCard = (k) => {
     const singles = K.kitSingles(k), pairs = K.kitPairs(k), fp = K.founding(k.price);
-    return `<a class="pcard" href="product.html?kit=${k.id}">
+    return `<a class="pcard" href="product.html?kit=${k.id}" data-cursor="link">
       <span class="tag badge ${k.id === "starter" ? "" : "teal"}">${k.id === "starter" ? "Best first order" : "Best value"}</span>
-      <div class="ph"><img src="${k.img}" alt="Kinara ${k.name}" loading="lazy"></div>
+      <div class="ph"><img src="${k.img}" alt="Kinara ${k.name}" loading="lazy"><img class="alt" src="assets/img/${k.id === "starter" ? "boxopen.jpg" : "pouch-brand.jpg"}" alt="" loading="lazy"></div>
       <div class="body"><span class="eyebrow" style="margin:0">${k.pairsLabel} · ${rs(fp / pairs)} a pair</span><h3>${k.name}</h3>
       <p class="small muted" style="margin:0">${Object.entries(k.items).map(([id, n]) => `${n} × ${K.byId(id).name.replace("Kinara ", "")}`).join(" · ")}</p>
       <div class="price">${rs(fp)}<s>${rs(k.price)}</s><span class="save">${rs(K.founding(singles) - fp)} less than single pairs</span></div></div></a>`;
   };
 
   // ---------- layout ----------
-  const links = [["shop.html", "Shop", "shop"], ["fit.html", "Find your fit", "fit"], ["care.html", "Washing & drying", "care"], ["trial.html", "60-day trial", "trial"], ["faq.html", "Questions", "faq"]];
-  const msgs = [`Pre-orders ship from ${K.shipsFrom} to Bengaluru and Pune`, `Founding price, 15% off, until ${K.foundingEnds}`, `60-day trial: up to 3 pairs refunded, no need to send them back`, `Free delivery above ${rs(K.shipFreeAbove)}`, `<a href="fit.html">Find your size and absorbency in 1 minute</a>`];
+  const links = [["shop.html", "Shop", "shop"], ["fit.html", "Find your fit", "fit"], ["care.html", "Washing", "care"], ["trial.html", "60-day trial", "trial"], ["faq.html", "Questions", "faq"]];
   const head = document.createElement("div");
   head.innerHTML = `<a class="sr" href="#main">Skip to content</a>
   <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="half"><stop offset="50%" stop-color="#E3A33A"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs></svg>
-  <div class="announce" aria-label="Offers"><div class="track">${[...msgs, ...msgs].map((m) => `<span>${m}</span>`).join("")}</div></div>
-  <header class="site"><div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Kinara home"><img src="assets/logo-wordmark.svg" alt="kinara"></a>
-    <ul id="navlist">${links.map(([h, t, id]) => `<li><a href="${h}" ${id === page ? 'aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
-    <div class="actions">
-      <button class="icon-btn" id="bagBtn" aria-haspopup="dialog" aria-controls="bagDrawer">${I.bag}<span class="sr">Bag, items:</span><span class="count" id="bagCount">0</span></button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlist">Menu</button>
-    </div></div></header>`;
+  <div class="ann">Founding price: 15% off until 28 Feb 2027 · pre-orders ship from 1 Feb · 60-day trial</div>`;
   document.body.prepend(head);
+  const hdr = document.createElement("header");
+  hdr.className = "site";
+  hdr.innerHTML = `<div class="nav">
+    <a class="logo" href="index.html" aria-label="Kinara home" data-cursor="link"><img src="assets/logo-wordmark-light.svg" alt="Kinara"></a>
+    <ul id="navlist">${links.map(([h, t, id]) => `<li><a href="${h}" data-cursor="link" ${id === page ? 'aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
+    <div class="actions">
+      <button class="icon-btn bag" id="bagBtn" aria-haspopup="dialog" aria-controls="bagDrawer" data-cursor="link">Bag<span class="sr">, items:</span> <span class="count" id="bagCount">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlist">Menu</button>
+    </div></div>`;
+  head.after(hdr);
   const main = document.querySelector("main"); if (main) main.id = "main";
 
   const foot = document.createElement("footer");
   foot.className = "site";
   foot.innerHTML = `<div class="wrap"><div class="cols">
-    <div><img src="assets/logo-wordmark-light.svg" alt="kinara" style="height:36px;margin-bottom:14px">
-      <p>Reusable period underwear for heavy days and nights, made for Indian homes and weather. Bengaluru and Pune first.</p>
-      <p class="small" style="opacity:.8">Concept site for a go-to-market assignment. Absorbency, wash life and drying times are design targets that will be tested by an accredited lab against IS 17514:2025 before the first pair ships. People in photos are AI-generated and illustrative. Reviews shown are samples, not customer reviews.</p></div>
-    <div><h4>Shop</h4><ul><li><a href="product.html?kit=starter">Starter kit</a></li><li><a href="product.html?kit=cycle">Full-cycle kit</a></li><li><a href="product.html?id=day">Kinara Day</a></li><li><a href="product.html?id=heavy">Kinara Heavy</a></li><li><a href="product.html?id=night">Kinara Night</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="fit.html">Size & absorbency</a></li><li><a href="care.html">Washing & drying</a></li><li><a href="trial.html">60-day trial</a></li><li><a href="faq.html">Questions</a></li><li><a href="faq.html#sources">Sources</a></li></ul></div>
-    <div><h4>Talk to us</h4><ul><li>WhatsApp: number shared at launch</li><li>hello@kinara.example</li><li><a href="faq.html#waitlist">Not in Bengaluru or Pune?</a></li></ul></div>
-  </div><p class="tiny" style="margin-top:34px;opacity:.65">© 2026 Kinara (working name). Prices include GST.</p></div>`;
+    <div><img src="assets/logo-wordmark-light.svg" alt="Kinara" style="height:30px;margin-bottom:12px"><p>Period underwear for heavy nights in shared homes. Launching in Bengaluru and Pune.</p></div>
+    <div><h5>Shop</h5><a href="shop.html">All products</a><a href="product.html?kit=starter">Starter kit</a><a href="product.html?kit=cycle">Full-cycle kit</a><a href="product.html?id=night">Kinara Night</a></div>
+    <div><h5>Help</h5><a href="fit.html">Fit finder</a><a href="care.html">Washing and drying</a><a href="trial.html">60-day trial</a><a href="faq.html">Questions</a><a href="faq.html#sources">Sources</a></div>
+    <div><h5>Order</h5><a href="checkout.html">Bag and checkout</a><span>COD +₹49 · free delivery above ₹999</span><a href="faq.html#waitlist">Not in Bengaluru or Pune?</a></div>
+  </div><p class="fine">Concept site for a GTM assignment. Kinara is a working name. Prices, absorbency (15, 40 and 80 ml), wash life and drying times are design targets and launch assumptions, to be verified by an accredited lab against IS 17514:2025 and OEKO-TEX Standard 100 before any pair ships. People in photos are AI-generated and illustrative. Reviews on this site are samples, not customer reviews. Payment is a stub; no money moves. Prices include GST.</p></div>`;
   document.body.append(foot);
 
   // ---------- menu ----------
@@ -95,9 +95,10 @@
   let lastFocus = null;
   K.openDialog = (el, focusSel) => {
     lastFocus = document.activeElement; el.classList.add("open"); document.body.style.overflow = "hidden";
+    if (window.KE && KE.lenis) KE.lenis.stop();
     (el.querySelector(focusSel || "button, a, input, select") || el).focus();
   };
-  K.closeDialog = (el) => { el.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  K.closeDialog = (el) => { el.classList.remove("open"); document.body.style.overflow = ""; if (window.KE && KE.lenis) KE.lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
   document.addEventListener("keydown", (e) => {
     const open = document.querySelector(".overlay.open"); if (!open) return;
     if (e.key === "Escape") { K.closeDialog(open); return; }
@@ -131,7 +132,7 @@
   K.addKit = (k, o) => bag.add({ key: `${k.id}|${o.size}|${o.colour}`, kind: "kit", id: k.id, name: `${k.name} (${k.pairsLabel})`, detail: `Size ${o.size} · ${o.colour === "mix" ? "Mixed colours" : K.colours.find((c) => c.id === o.colour).name}`, mrp: k.price, price: K.founding(k.price), qty: o.qty || 1, pairs: K.kitPairs(k), img: k.img });
 
   const drawer = document.createElement("div");
-  drawer.className = "overlay"; drawer.id = "bagDrawer";
+  drawer.className = "overlay"; drawer.id = "bagDrawer"; drawer.setAttribute("data-lenis-prevent", "");
   drawer.innerHTML = `<div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
     <div class="drawer-head"><h2 id="bagTitle" style="margin:0;font-size:1.6rem">Your bag</h2><button class="icon-btn" id="closeBag">Close</button></div>
     <div class="drawer-body" id="bagLines"></div><div class="drawer-foot" id="bagFoot"></div></div>`;

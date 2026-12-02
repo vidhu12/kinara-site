@@ -8,32 +8,36 @@
 </head>
 <body data-page="care">
 <main>
-  <section style="padding-bottom:30px">
-    <div class="wrap split">
+  <section class="phero">
+    <div class="wrap phero-grid">
       <div>
-        <span class="eyebrow">How to wash</span>
-        <h1>About two minutes of washing a day, and a fan to dry</h1>
-        <p class="muted">Written for shared bathrooms, bucket washing, one washing-machine slot a week and the monsoon. If your situation isn't covered, tell us and we'll add it here.</p>
+        <p class="eyebrow">How to wash</p>
+        <h1 data-split>About two minutes of washing a day, and a fan to dry</h1>
+        <p class="lede">Written for shared bathrooms, bucket washing, one washing-machine slot a week and the monsoon. If your situation isn't covered, tell us and we'll add it here.</p>
       </div>
-      <div class="rounded"><img src="assets/img/pouch-brand.jpg" alt="Kinara carry pouch next to a folded teal pair"><p class="img-note">Illustrative image.</p></div>
+      <div><div class="phero-img"><img src="assets/img/bucket.jpg" alt="Hands rinsing a pair in a steel bucket under a tap"></div><p class="img-note">Illustrative image.</p></div>
     </div>
   </section>
-  <section style="padding-top:10px">
-    <div class="wrap">
-      <h2>Every time you take a pair off</h2>
+  <section>
+    <div class="wrap split" style="align-items:start">
+      <div>
+      <p class="eyebrow">Step by step</p>
+      <h2 data-split="scroll">Every time you take a pair off</h2>
       <div class="steps mt">
         <div class="step"><div><h3>Rinse in cold water</h3><p class="muted" style="margin:0">Cold, because hot water sets stains. Hold the gusset under the tap or a mug of water and squeeze until the water runs clear. In a shared bathroom, the shower is easiest.</p></div></div>
         <div class="step"><div><h3>Out of the house? Fold it into the pouch</h3><p class="muted" style="margin:0">Fold the pair gusset-inwards, roll it, and zip it into the carry pouch (water-resistant lining). Rinse it at home the same day if you can.</p></div></div>
         <div class="step"><div><h3>Wash</h3><p class="muted" style="margin:0"><b>By hand:</b> a bucket of water with a spoon of any mild detergent; rub the gusset gently and rinse. <b>Machine:</b> in a mesh laundry bag, normal cycle up to 40°C, with your other clothes. No fabric softener (it clogs the absorbent layers), no bleach, no antiseptic liquids.</p></div></div>
         <div class="step"><div><h3>Dry it fully</h3><p class="muted" style="margin:0">Inside out, hanging, indoors or in shade (sun fades colours sooner). Never on a heater or iron, or in a tumble dryer: heat damages the leak barrier.</p></div></div>
       </div>
+      </div>
+      <div style="position:sticky;top:90px"><div class="rounded" style="aspect-ratio:1/1"><img src="assets/img/pouch-brand.jpg" alt="Kinara carry pouch next to a folded teal pair" loading="lazy"></div><p class="img-note">Illustrative image.</p></div>
     </div>
   </section>
-  <section class="bg-paper">
+  <section class="bg-ink">
     <div class="wrap split" style="align-items:start">
       <div>
-        <span class="eyebrow">Drying in Indian weather</span>
-        <h2>Monsoon, humid cities and rooms with no balcony</h2>
+        <p class="eyebrow">Drying in Indian weather</p>
+        <h2 data-split="scroll">Monsoon, humid cities and rooms with no balcony</h2>
         <div class="table-scroll mt"><table class="plain"><thead><tr><th>Where</th><th>Drying time we're designing for</th><th>What helps</th></tr></thead><tbody>
           <tr><td>Dry season, indoors, fan on</td><td>4 to 6 hours</td><td>Inside out, gusset open</td></tr>
           <tr><td>Monsoon or humid city, fan on</td><td>8 to 12 hours</td><td>Wash at night so it's dry by the next night; squeeze it in a dry towel first</td></tr>
@@ -44,13 +48,14 @@
       <div>
         <h3>Drying it in private</h3>
         <p>Many people cover drying underwear with a towel or keep it in a cupboard. Doctors quoted in a news report point out that this keeps it damp for longer (<a href="faq.html#sources">source</a>). Every kit includes a <b>mesh drying sleeve</b>: a sand-coloured tube of open mesh that hangs from any hook or hanger. It gives you privacy and air still passes through.</p>
-        <div class="rounded"><img src="assets/img/drying.jpg" alt="Drying stand near a rainy window"><p class="img-note">Illustrative image.</p></div>
+        <div class="rounded" style="aspect-ratio:4/5"><img src="assets/img/monsoon.jpg" alt="A kurta drying indoors by a rainy window" loading="lazy"></div><p class="img-note" style="color:#9d978c">Illustrative image.</p>
       </div>
     </div>
   </section>
   <section>
     <div class="wrap">
-      <h2>If something goes wrong</h2>
+      <p class="eyebrow">Troubleshooting</p>
+      <h2 data-split="scroll">If something goes wrong</h2>
       <div class="grid g2 mt">
         <div class="card"><h3>A washed pair still smells</h3><p class="muted">Soak it for 30 minutes in cold water with a tablespoon of baking soda, then wash and dry fully. It usually means a pair dried slowly or stayed in the pouch for more than a day.</p></div>
         <div class="card"><h3>There's a stain</h3><p class="muted">Rinse in cold water as soon as you can. For older marks, rub a little bathing soap into the gusset, leave it 15 minutes, then wash. A faint mark on the top layer doesn't change how it works.</p></div>
@@ -63,5 +68,10 @@
 <script src="assets/data.js"></script>
 <script src="assets/reviews.js"></script>
 <script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>

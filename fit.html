@@ -8,14 +8,18 @@
 </head>
 <body data-page="fit">
 <main>
-  <section style="padding-bottom:24px">
-    <div class="wrap">
-      <span class="eyebrow">Fit finder · absorbency and size</span>
-      <h1>How many pairs you need, and which ones</h1>
-      <p class="muted" style="max-width:44em">Five questions about your period and how you wash, plus your measurements. You get a plan for one full cycle, your size, and an honest cost comparison with the pads you use now. Nothing you enter leaves this page.</p>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div>
+      <p class="eyebrow">Fit finder · absorbency and size</p>
+      <h1 data-split>How many pairs you need, and which ones</h1>
+      <p class="lede">Five questions about your period and how you wash, plus your measurements. You get a plan for one full cycle, your size, and an honest cost comparison with the pads you use now. Nothing you enter leaves this page.</p>
+      <div class="note-ink"><span>XS to 4XL</span><span>Free size exchange</span><span>60-day trial</span></div>
+      </div>
+      <div class="phero-img"><img src="assets/img/studio-plus.jpg" alt="A woman in Kinara Heavy, photographed in a studio"></div>
     </div>
   </section>
-  <section style="padding-top:0">
+  <section style="padding-top:56px">
     <div class="wrap split" style="align-items:start">
       <form class="card" id="fitForm" novalidate>
         <fieldset style="border:0;padding:0;margin:0 0 20px"><legend><b>1. On your heaviest day, how often do you change a pad?</b></legend>
@@ -40,9 +44,10 @@
       <div id="result" aria-live="polite"></div>
     </div>
   </section>
-  <section class="bg-paper">
+  <section class="bg-ink">
     <div class="wrap">
-      <h2>Absorbency guide</h2>
+      <p class="eyebrow">Absorbency</p>
+      <h2 data-split="scroll">Absorbency guide</h2>
       <div class="table-scroll mt"><table class="plain">
         <thead><tr><th>Pair</th><th>Designed to hold</th><th>Use it for</th><th>Wear time</th></tr></thead>
         <tbody id="absRows"></tbody></table></div>
@@ -51,7 +56,7 @@
     </div>
   </section>
   <section id="sizechart">
-    <div class="wrap"><h2>Size chart</h2>
+    <div class="wrap"><p class="eyebrow">Sizes</p><h2 data-split="scroll">Size chart</h2>
       <div class="table-scroll mt"><table class="plain"><thead><tr><th>Size</th><th>Waist (cm)</th><th>Hips (cm)</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
       <p class="small muted mt-s">Wrong size? Free exchange within 30 days if it's unworn with the hygiene liner on. Worn and the wrong size? The 60-day trial covers it.</p></div>
   </section>
@@ -111,5 +116,10 @@
   const maybe = () => { const key = [...new FormData(f).values(), $("waist").value, $("hip").value].join("|"); if (key !== lastKey) { lastKey = key; render(); } };
   f.addEventListener("input", maybe); f.addEventListener("change", maybe); maybe();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>

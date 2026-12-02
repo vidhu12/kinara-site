@@ -8,20 +8,21 @@
 </head>
 <body data-page="trial">
 <main>
-  <section>
-    <div class="wrap split">
+  <section class="phero">
+    <div class="wrap phero-grid">
       <div>
-        <span class="eyebrow">The 60-day trial</span>
-        <h1>Wear it through two periods before you decide</h1>
-        <p class="lede" style="font-size:1.15rem">For 60 days from delivery, if Kinara doesn't work for you, we refund up to three pairs from your first order: a whole Starter kit. You keep them, because underwear can't be resold.</p>
-        <a class="btn" href="product.html?kit=starter">Shop the Starter kit</a>
+        <p class="eyebrow">The 60-day trial</p>
+        <h1 data-split>Wear it through two periods before you decide</h1>
+        <p class="lede">For 60 days from delivery, if Kinara doesn't work for you, we refund up to three pairs from your first order: a whole Starter kit. You keep them, because underwear can't be resold.</p>
+        <div class="ctas"><a class="btn" href="product.html?kit=starter" data-magnetic data-cursor="link">Shop the Starter kit · ₹1,529 <span class="arr">→</span></a><a class="btn ghost" href="#terms" data-cursor="link">Read the terms</a></div>
       </div>
-      <div class="rounded"><img src="assets/img/sleep.jpg" alt="A woman asleep in a bed with sand coloured sheets"><p class="img-note">Illustrative image.</p></div>
+      <div><div class="phero-img wide"><img src="assets/img/sleep.jpg" alt="A woman asleep in her own room"></div><p class="img-note">Illustrative image.</p></div>
     </div>
   </section>
-  <section class="bg-paper">
+  <section class="bg-ink">
     <div class="wrap">
-      <h2>How it works</h2>
+      <p class="eyebrow">Three steps</p>
+      <h2 data-split="scroll">How it works</h2>
       <div class="steps mt">
         <div class="step"><div><h3>Wear it for up to 60 days from delivery</h3><p class="muted" style="margin:0">Wash and wear it as normal through your next periods. Wear it with a pad the first night if that helps you trust it.</p></div></div>
         <div class="step"><div><h3>Tell us what didn't work</h3><p class="muted" style="margin:0">A five-question form or a message: what you wore, which day of your period, what happened. This is how we improve the product, so please be specific.</p></div></div>
@@ -29,9 +30,10 @@
       </div>
     </div>
   </section>
-  <section>
+  <section id="terms">
     <div class="wrap">
-      <h2>The terms, in plain words</h2>
+      <p class="eyebrow">Terms</p>
+      <h2 data-split="scroll">The terms, in plain words</h2>
       <div class="table-scroll mt"><table class="plain"><tbody>
         <tr><th style="width:30%">Who</th><td>Anyone buying Kinara for the first time, in India. One trial refund per person, checked by mobile number, so roommates at the same address can each use theirs.</td></tr>
         <tr><th>What's refunded</th><td>Up to three pairs from your first order. A single pair or a Starter kit is refunded in full. On a Full-cycle kit of six, three pairs are refunded and you keep the rest.</td></tr>
@@ -47,5 +49,10 @@
 <script src="assets/data.js"></script>
 <script src="assets/reviews.js"></script>
 <script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>

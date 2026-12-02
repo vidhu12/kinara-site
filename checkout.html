@@ -8,11 +8,16 @@
 </head>
 <body data-page="checkout">
 <main>
-  <section style="padding-top:30px">
+  <section class="phero" style="padding:56px 0 48px">
     <div class="wrap">
-      <h1 style="font-size:2.4rem">Checkout</h1>
-      <p class="small muted" style="margin-top:-8px">Secure checkout · no account needed · ships from 1 February 2027</p>
-      <div class="co mt">
+      <p class="eyebrow">Bag and checkout</p>
+      <h1 data-split>Checkout</h1>
+      <div class="note-ink" style="margin-top:6px"><span>No account needed</span><span>60-day trial</span><span>COD available</span><span>Ships from 1 February 2027</span></div>
+    </div>
+  </section>
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="co">
         <form id="co" novalidate>
           <div class="card">
             <h3>1. Contact</h3>
@@ -56,7 +61,7 @@
           </div>
 
           <div class="err mt-s" id="formErr" role="alert" hidden></div>
-          <button class="btn block mt" id="placeBtn" type="submit"></button>
+          <button class="btn block mt" id="placeBtn" type="submit" data-cursor="link"></button>
           <p class="tiny muted center mt-s">By placing the order you agree to the <a href="trial.html">trial terms</a>. Demo site: no payment is taken; details stay in this browser.</p>
         </form>
 
@@ -158,5 +163,10 @@ $("co").addEventListener("submit", async (e) => {
 });
 draw();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>

@@ -8,9 +8,9 @@
 </head>
 <body data-page="shop">
 <main>
-  <section style="padding-top:26px">
+  <section class="pdp-band">
     <div class="wrap">
-      <p class="small"><a href="shop.html">Shop</a> / <span id="crumb"></span></p>
+      <p class="crumb mono"><a href="shop.html" data-cursor="link">Shop</a> / <span id="crumb"></span></p>
       <div class="pdp">
         <div>
           <div class="gallery"><div class="thumbs" id="thumbs"></div><div class="main"><img id="mainImg" src="" alt=""></div></div>
@@ -18,13 +18,14 @@
         </div>
         <div>
           <span class="eyebrow" id="short"></span>
-          <h1 id="name" style="font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.2em"></h1>
+          <h1 id="name"></h1>
           <a href="#reviews" id="rating" style="text-decoration:none"></a>
           <div class="mt-s" id="meter"></div>
           <p class="price mt-s" style="font-size:1.6rem" id="price"></p>
           <p class="small muted" style="margin-top:-8px" id="priceNote"></p>
           <p id="blurb"></p>
 
+          <div class="buybox">
           <div class="field"><label>Choose</label><div class="variant-tabs" id="variants"></div></div>
           <div class="field" id="styleField"><label>Style</label><div class="choice" id="styleChoice"></div></div>
           <div class="field"><label>Colour: <span id="colName" style="font-weight:400"></span></label><div class="swatches" id="swatches"></div></div>
@@ -32,16 +33,17 @@
             <div class="choice" id="sizeChoice"></div><div class="err" id="sizeErr" hidden>Choose a size to continue.</div></div>
           <div class="buy-row mt-s">
             <div class="qty"><button id="minus" aria-label="Fewer">−</button><span id="q" aria-live="polite">1</span><button id="plus" aria-label="More">+</button></div>
-            <button class="btn" id="add">Add to bag</button>
+            <button class="btn" id="add" data-magnetic>Add to bag</button>
           </div>
           <div id="upsell"></div>
           <div class="perks" id="perks"></div>
-          <div class="card mt-s" style="padding:14px 16px">
+          <div class="mt-s" style="padding:14px 0 0;border-top:1px solid #ece4d7">
             <form id="pinForm" style="display:flex;gap:8px;align-items:end" novalidate><div style="flex:1"><label for="pin" class="small">Check delivery</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="PIN code"></div><button class="btn ghost sm" style="min-height:48px">Check</button></form>
             <div class="small mt-s" id="pinOut" aria-live="polite"></div>
           </div>
+          </div>
 
-          <div class="mt">
+          <div class="mt dark-details">
             <details open><summary>What it's designed for</summary><div class="a" id="wear"></div></details>
             <details><summary>Lab reports</summary><div class="a">Absorbency (IS 17514:2025, new and after declared washes) and harmful substances including PFAS (OEKO-TEX Standard 100, Class 2) will be tested by an accredited lab and published here before the first pair ships. Until then, every number on this page is a design target.</div></details>
             <details><summary>Materials</summary><div class="a">Body: 92% cotton, 8% elastane. Gusset: cotton top layer, polyester wicking layer, microfibre absorbent core, polyurethane laminate (PUL) barrier. No silver or other antimicrobial treatment is added.</div></details>
@@ -53,20 +55,21 @@
     </div>
   </section>
 
-  <section class="bg-paper" id="reviews">
+  <section id="reviews">
     <div class="wrap">
-      <h2>Reviews</h2>
+      <p class="eyebrow">Reviews <span class="sample-tag">sample</span></p>
+      <h2 data-split="scroll">What wearers say</h2>
       <div class="sample-banner"><b>Sample reviews.</b> Placeholders written to show this layout. They are not from customers and must be replaced with verified-buyer reviews before launch.</div>
-      <div class="split" style="align-items:start;grid-template-columns:.7fr 1.3fr">
+      <div class="split revsplit">
         <div><div id="revSum"></div><div class="hist mt-s" id="hist"></div><div class="mt"><label class="small">Filter by flow</label><div class="chips" id="flowChips"></div></div></div>
         <div class="grid" id="revList" style="gap:14px"></div>
       </div>
     </div>
   </section>
 
-  <section><div class="wrap"><h2>Goes well with</h2><div class="grid g3 mt" id="others"></div></div></section>
+  <section class="bg-ink"><div class="wrap"><p class="eyebrow">Pairs well</p><h2 data-split="scroll">Goes well with</h2><div class="grid g3 mt" id="others"></div></div></section>
 
-  <div class="overlay" id="sizeModal"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sgT">
+  <div class="overlay" id="sizeModal" data-lenis-prevent><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sgT">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="sgT" style="margin:0;font-size:1.7rem">Size guide</h2><button class="icon-btn" id="sgClose">Close</button></div>
     <p class="small muted">Measure your waist at the narrowest point and your hips at the widest. Between two sizes? Take the larger one for Night.</p>
     <div class="row2"><div><label for="sgW" class="small">Waist (cm)</label><input id="sgW" type="number" inputmode="numeric" placeholder="e.g. 76"></div><div><label for="sgH" class="small">Hips (cm)</label><input id="sgH" type="number" inputmode="numeric" placeholder="e.g. 100"></div></div>
@@ -89,7 +92,7 @@
   const item = kit || p;
   const name = kit ? `${kit.name} (${kit.pairsLabel})` : p.name;
   document.title = `${name} | Kinara`;
-  $("crumb").textContent = name; $("name").textContent = name;
+  $("crumb").textContent = name; $("name").textContent = name; $("name").setAttribute("data-split", "");
   $("short").textContent = kit ? `${Object.entries(kit.items).map(([id, n]) => `${n} × ${K.byId(id).name.replace("Kinara ", "")}`).join(" · ")}` : p.short;
   $("rating").innerHTML = K.ratingLine(kit ? null : p.id);
   $("meter").innerHTML = kit ? `<span class="pill">${kit.pairsLabel} · Day 15 ml · Heavy 40 ml · Night 80 ml</span>` : K.meter(p.level, `designed for up to ${p.ml} ml`);
@@ -188,5 +191,10 @@
   drawRevs();
   $("others").innerHTML = kit ? K.products.map(K.productCard).join("") : [...K.products.filter((x) => x.id !== p.id).map(K.productCard), K.kitCard(K.kitById("starter"))].join("");
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>if (window.KE && KE.reveal) { KE.cursor(); KE.magnetic(); KE.reveal(); }</script>
 </body>
 </html>
